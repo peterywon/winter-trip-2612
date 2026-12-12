@@ -1,0 +1,397 @@
+(function(){
+const GEO = window.GEO || {};
+// P(query, extra): place with coordinates looked up from geo.js (pulled from Google Maps)
+const P = (q, o) => Object.assign({q: (GEO[q] && GEO[q].q) || q}, GEO[q] ? {lat: GEO[q].lat, lng: GEO[q].lng, addr: GEO[q].addr} : {}, o);
+const A = (t, u) => [t, u];
+
+const LINKS = {
+  savedList: 'https://maps.app.goo.gl/eQqNi8Ku1zouKiT19',
+  sheet: 'https://docs.google.com/spreadsheets/d/104wI0W8NFNJgK9OCPDBx4pQ2G9IJuBr1xzZdo_MsgNE/edit',
+  eurostar: 'https://www.eurostar.com/us-en/travel-info/your-trip/check-in',
+  ees: 'https://www.eurostar.com/us-en/travel-info/your-trip/entry-exit-system',
+  eta: 'https://www.gov.uk/eta',
+  versailles: 'https://en.chateauversailles.fr/plan-your-visit/practical-information',
+  versaillesTix: 'https://billetterie.chateauversailles.fr/',
+  louvre: 'https://www.louvre.fr/en/visit',
+  notredame: 'https://www.notredamedeparis.fr/en/',
+  arc: 'https://www.paris-arc-de-triomphe.fr/en/',
+  eiffel: 'https://www.toureiffel.paris/en',
+  garnier: 'https://www.operadeparis.fr/en/visits/palais-garnier',
+  bateaux: 'https://www.bateaux-mouches.fr/en',
+  tuileries: 'https://www.paris.fr/evenements/edition-2026-de-la-magie-de-noel-des-tuileries-127134',
+  tower: 'https://www.hrp.org.uk/tower-of-london/visit/opening-and-closing-times/',
+  towerbridge: 'https://www.towerbridge.org.uk/',
+  shard: 'https://www.theviewfromtheshard.com/',
+  borough: 'https://boroughmarket.org.uk/visit-us/',
+  eye: 'https://www.londoneye.com/',
+  abbey: 'https://www.westminster-abbey.org/visit-us/tickets',
+  ww: 'https://hydeparkwinterwonderland.com/tickets-guide/',
+  idfm: 'https://www.iledefrance-mobilites.fr/en/tarifs-titre-de-transport-en-commun-2026',
+  navigoweek: 'https://www.bonjour-ratp.fr/en/titres-tarifs/forfait-navigo-semaine/',
+  tfl: 'https://tfl.gov.uk/fares/how-to-pay-and-where-to-buy-tickets-and-oyster/pay-as-you-go/contactless-and-mobile-pay-as-you-go',
+  taxi: 'https://entreprendre.service-public.gouv.fr/actualites/A15396?lang=fr',
+  toiletsParis: 'https://paristoilets.vercel.app/',
+  toiletsParisArt: 'https://www.sortiraparis.com/en/news/in-paris/articles/326723-where-to-find-toilets-in-paris-the-interactive-map-of-free-public-toilets',
+  toiletsLondon: 'https://www.toiletmap.org.uk/',
+};
+
+const pages = [];
+
+// ======================= INFO: 개요 =======================
+pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
+  sub:'고정: 비행기·유로스타·숙소. 시간은 모두 현지 시각 (런던 = 파리 −1시간).',
+  banners:[
+    ['blue','<b>해 지는 시각</b> 파리 약 16:55 (일출 08:40) · 런던 약 15:52 (일출 08:03). 몽마르트·베르사유·노팅힐 같은 낮 장소는 오전에, 조명·크리스마스 장소는 해진 뒤로 배치했어요.'],
+    ['','<b>요일 함정</b> 베르사유 궁전은 <b>월요일 휴관</b> → 12/22(화)에 배치. 루브르는 <b>화요일 휴관</b>. Mille &amp; Un 은 <b>일요일 휴무</b> → 12/17(목). Le Grenier à Pain Abbesses 는 <b>화요일 휴무</b> → 12/21(월).'],
+    ['red','아시안 식당(팔도, 삼부자, le kok, 런던 Koya/OKAN 등)은 동선에서 뺐어요. 아래 식당은 모두 프렌치/유럽식이고, 이미 저장해둔 곳이 있으면 그것부터 넣었어요.'],
+  ],
+  html: `
+<table class="cmp">
+<tr><th>날짜</th><th>숙소</th><th>고정 일정</th><th>핵심 동선</th></tr>
+<tr><td>12/17 (목)</td><td>Pullman Montparnasse</td><td>학회 세션 09:00–10:30 · CDG 10:00 도착</td><td>몽파르나스 점심 → Mille &amp; Un → 봉마르셰 → Rue Cler → 에펠탑 노을 → 트로카데로 반짝임</td></tr>
+<tr><td>12/18 (금)</td><td>Leman Locke Aldgate (런던)*</td><td>유로스타 파리북역 09:12 → 런던 10:30</td><td>런던탑 → 타워브리지 → 버러마켓 → 런던브리지 크리스마스 → 더 샤드 야경</td></tr>
+<tr><td>12/19 (토)</td><td>Leman Locke Aldgate*</td><td>—</td><td>노팅힐(토요일 포토벨로 마켓) → 본드·옥스퍼드·리젠트 → 소호 → 코벤트가든 → 빅벤 노을 → 런던아이 → 윈터 원더랜드</td></tr>
+<tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → 방돔·리츠·샤넬 → Bouillon Chartier</td></tr>
+<tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Maison Marques 애플파이 → 몽마르트(오전) → 튈르리 마켓 → Café Marly → 몽테뉴 Dior → 샹젤리제 → 페닌슐라 → 개선문 야경</td></tr>
+<tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>베르사유 하루 (궁전 09:00 입장) → 노트르담 → 생제르맹 저녁</td></tr>
+<tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Tapisserie → Merci → 보주광장 → Brigat → 마레 → 가르니에 내부 → 프랭탕 루프탑 → 바토무슈 + 에펠 반짝임</td></tr>
+<tr><td>12/24 (목)</td><td>—</td><td>CDG 10:10 출발</td><td>06:30 호텔 출발 (택시 정액 €56)</td></tr>
+</table>
+<p class="sub">* 런던 숙소는 시트의 "1일차 레만 로크 알드게이트" 기준이에요. 다른 곳이면 알려주세요, 동선 다시 맞출게요.</p>
+<div class="btns"><a class="g" target="_blank" rel="noopener" href="${LINKS.savedList}">우리 구글맵 저장목록</a><a target="_blank" rel="noopener" href="${LINKS.sheet}">원본 구글시트</a></div>
+<h3 style="margin-top:18px">지도 사용법</h3>
+<ul class="sub">
+<li>위 날짜 탭 → 왼쪽(모바일은 위) 지도에 번호 핀. 핀이나 오른쪽 카드를 누르면 세부 내용이 열리고 지도가 그 위치로 이동해요.</li>
+<li>카드마다 <b>구글맵</b>(장소 열기), <b>대중교통 길찾기</b>(현재 위치 → 그곳), <b>Uber</b> 버튼이 있어요. 카드 사이 회색 줄은 "앞 장소 → 다음 장소" 이동 방법과 경로 버튼.</li>
+<li>지도 아래 <b>구글맵에서 오늘 동선 열기</b>를 누르면 그 날 경유지가 한 번에 구글맵으로 넘어가요 (최대 9곳).</li>
+<li>체크박스·메모는 <b>이 폰/브라우저에만</b> 저장돼요. 둘이 각자 폰에서 따로 체크하게 돼요.</li>
+</ul>`
+});
+
+// ======================= DAY 12/17 =======================
+pages.push({key:'d17', md:1217, tab:'12/17 목', city:'파리', title:'12/17 (목) 파리 첫날 · 몽파르나스 → 에펠탑',
+  sub:'숙소: Pullman Paris Montparnasse · 오후부터 자유 · 다음 날 아침 유로스타라 일찍 마무리',
+  banners:[['','CDG 10:00 도착 → 입국심사 30–60분 → <b>택시 정액 €65</b> (CDG ↔ 센강 남쪽 Left Bank, 2026 고시). 약 45–60분. RER B 로 오면 Denfert-Rochereau 또는 Port-Royal 하차 후 10분 (공항 티켓 별도 요금).']],
+  stops:[
+    P('Pullman Paris Montparnasse', {id:'1', kind:'hotel', time:'11:30–12:15', name:'Pullman Paris Montparnasse (합류)', one:'학회 끝(10:30) · 공항에서 도착 · 짐 맡기기',
+      do:['체크인 전이면 프런트에 짐 보관','내일 아침 유로스타 → 오늘 밤 짐 미리 싸두기'], lat:48.8384551, lng:2.320393}),
+    P('La Coupole Paris', {id:'2', kind:'food', time:'12:30–13:45', name:'La Coupole (점심)', one:'1927년 아르데코 브라세리, 호텔에서 걸어서 5분',
+      move:'도보 5분',
+      do:['추천: 어니언 수프, 스테이크 타르타르, 겨울 제철 굴(Plateau de fruits de mer)','점심 세트 메뉴가 있으면 그게 가성비'],
+      price:'1인 €30–50 정도', hours:'점심·저녁 연중 영업 (구글맵에서 당일 확인)', wc:'있음'}),
+    P('Mille et Un boulangerie Paris flan', {id:'3', kind:'dessert', time:'14:00–14:30', name:'Mille & Un (플랑)', one:'시트의 "Flan?" 집. <b>일요일 휴무</b>라 오늘이 기회', lat:48.8486637, lng:2.3254873,
+      move:'도보 12분 (Bd Raspail → Rue Saint-Placide)', addr:'32 Rue Saint-Placide, 75006',
+      do:['플랑(flan pâtissier)이 시그니처, 몽블랑·밀푀유도 인기','테이크아웃해서 봉마르셰 가며 먹기'], hours:'월–토 07:30–19:30, 일 휴무 (구글맵)'}),
+    P('Le Bon Marché Rive Gauche', {id:'4', kind:'shop', time:'14:40–15:40', name:'Le Bon Marché (크리스마스 장식)', one:'파리에서 가장 오래된 백화점, 연말 장식 + 식품관',
+      move:'도보 5분',
+      do:['본관 크리스마스 데코 구경','옆 건물 <b>La Grande Épicerie</b> 식품관: 잼·초콜릿·소금 등 선물용 쇼핑','€100 넘게 사면 택스리펀(여권 지참)'], wc:'있음 (백화점 화장실, 오늘 동선의 마지막 확실한 화장실)'}),
+    P('Rue Cler Paris', {id:'5', kind:'sight', time:'16:00–16:30', name:'Rue Cler 산책', one:'7구 시장 거리. 치즈·빵·꽃집, 파리 동네 분위기',
+      move:'Metro 10 Sèvres-Babylone → La Motte-Picquet (환승 8) → École Militaire, 또는 Uber 10분',
+      do:['Café du Marché(38번지)에서 뱅쇼/커피 한 잔','Fromagerie에서 치즈 조금'], extra:true}),
+    P('Champ de Mars Paris', {id:'6', kind:'sight', time:'16:35–17:15', name:'샹드마르스 → 에펠탑 노을', one:'해 지는 시각 16:55 전후. 에펠 아래까지 걸어가기',
+      move:'도보 8분',
+      do:['샹드마르스 잔디 끝에서 정면샷','에펠탑 올라가려면 공식 사이트 시간 예약 (겨울 대기 김, 이번 일정에선 선택)'],
+      links:[A('에펠탑 공식', LINKS.eiffel)]}),
+    P('Place du Trocadéro', {id:'7', kind:'sight', time:'17:30–18:10', name:'트로카데로 · 에펠 반짝임 18:00', one:'해 진 뒤 매 정시 5분간 반짝임. 다리(Pont d\'Iéna) 건너 계단 위 전망대',
+      move:'도보 12분 (이에나 다리 건너기)',
+      do:['18:00 정각 반짝임 보고 바로 이동','소매치기·팔찌 강매 주의 (특히 계단 위)']}),
+    P('Crêperie Josselin', {id:'8', kind:'food', time:'18:45–20:00', name:'크레프 저녁 (몽파르나스 크레프 거리)', one:'Rue du Montparnasse 는 브르타뉴 크레프집 골목. 호텔 바로 옆',
+      lat:48.8416679, lng:2.3254674, move:'Metro 6 Trocadéro → Edgar Quinet (환승 없음, 약 20분)',
+      do:['La Crêperie de Josselin: 갈레트(메밀) + 시드르(사과주)','영업일·대기 줄은 구글맵에서 확인, 옆 크레프집도 많음'], price:'1인 €20–30'}),
+  ],
+  todo:['각자 여권 + 미국 재입국 서류 원본 소지 확인','봉마르셰에서 사면 여권 챙기기 (택스리펀)','내일 06:45 출발 → 오늘 밤 짐 다 싸기','유로스타 앱에 티켓 2장 들어 있는지 확인']
+});
+
+// ======================= DAY 12/18 =======================
+pages.push({key:'d18', md:1218, tab:'12/18 금', city:'런던', title:'12/18 (금) 유로스타 → 런던 동쪽 · 템스강',
+  sub:'숙소: Leman Locke Aldgate (시트 기준) · 런던 해 지는 시각 15:52',
+  banners:[['red','<b>유로스타 체크인</b> 공식 권장: 출발 75분 전 도착, 30분 전 게이트 마감. 크리스마스 성수기라 <b>90분 전(07:40) 도착</b> 목표. 영국 입국심사는 파리 북역에서 출발 전에 해요 (ETA 필요). 런던 도착 후 심사 없음.'],
+           ['blue','시트엔 "탑승수속 2시간"이라 적혀 있는데, 유로스타 공식 안내는 75분이에요. 2시간까지는 필요 없어요.']],
+  stops:[
+    P('Pullman Paris Montparnasse', {id:'1', kind:'hotel', time:'06:45', name:'Pullman 체크아웃', one:'조식은 북역에서 or 기차 안 카페칸', lat:48.8384551, lng:2.320393,
+      do:['<b>Metro 4</b> Montparnasse-Bienvenüe → Gare du Nord 환승 없이 약 25분 (€2.55/인)','또는 택시/Uber 25–35분, 약 €25–35']}),
+    P('Gare du Nord', {id:'2', kind:'move', time:'07:40 도착 · 09:12 출발', name:'파리 북역 (Eurostar)', one:'2층 유로스타 터미널 → 티켓 QR → 보안 → 프랑스 출국 → 영국 입국',
+      lat:48.8809706, lng:2.3553, move:'Metro 4 직행 약 25분',
+      do:['여권·ETA·티켓 QR 준비','짐: 1인 큰 가방 2 + 기내용 1 (액체 제한 없음)','EU 출국 시 EES(얼굴·지문) 단말기에 들를 수 있음'],
+      links:[A('Eurostar 체크인 안내', LINKS.eurostar), A('EES 안내', LINKS.ees)], wc:'터미널 안 있음'}),
+    P('St Pancras International', {id:'3', kind:'move', time:'10:30 도착 (런던 시각)', name:'London St Pancras', one:'도착 후 바로 지하철. 시계 1시간 뒤로', lat:51.5310, lng:-0.1260,
+      do:['비접촉 카드나 폰(애플페이)으로 바로 탭인. <b>둘이 각자 다른 카드/폰</b>으로 찍어야 함','King\'s Cross St Pancras → <b>Hammersmith &amp; City 선</b> → Aldgate East (약 20분)']}),
+    P('Leman Locke Aldgate', {id:'4', kind:'hotel', time:'11:15', name:'Leman Locke Aldgate (짐 맡기기)', one:'체크인 안 되면 짐만 맡기고 바로 출발', move:'Tube 약 25분'}),
+    P('Tower of London', {id:'5', kind:'sight', time:'11:45–14:00', name:'런던탑 (Crown Jewels)', one:'왕관 보석 먼저 보고(줄 짧을 때), 비피터 투어 시간 맞으면 합류',
+      move:'도보 10분', do:['온라인 예매하면 조금 더 저렴','겨울엔 16:30 전후 마감 (공식에서 날짜별 확인)'],
+      price:'성인 약 £35 (예매가 기준 확인)', links:[A('운영시간', LINKS.tower)], wc:'안에 있음'}),
+    P('Tower Bridge', {id:'6', kind:'sight', time:'14:00–14:30', name:'타워브리지 건너기', one:'다리 위는 무료. 유리 바닥 전시는 유료(선택)', move:'도보 5분',
+      links:[A('Tower Bridge 전시', LINKS.towerbridge)]}),
+    P('Borough Market', {id:'7', kind:'food', time:'14:45–15:45', name:'버러 마켓 (늦은 점심)', one:'시트 원래 계획대로. 금요일은 풀 마켓, 17:00 전후 닫아요',
+      move:'템스 남쪽 강변길 도보 15분',
+      do:['Bread Ahead 도넛, Kappacasein 라클렛/치즈 토스트, 굴, 빠에야','현금보다 카드 위주'], links:[A('운영시간', LINKS.borough)], wc:'마켓 안 공용 화장실 있음'}),
+    P('London Bridge City Christmas', {id:'8', kind:'sight', time:'15:45–16:30', name:'런던브리지 크리스마스 마켓', one:'강변 Hay\'s Galleria 일대. 해 지는 시간(15:52)과 겹쳐 조명 켜질 때', move:'도보 5분'}),
+    P('The View from The Shard', {id:'9', kind:'sight', time:'16:30–17:30', name:'더 샤드 전망대', one:'야경 시간대 예약. 런던 전체가 불 켜지는 때',
+      move:'도보 5분', price:'약 £30–40, 날짜·시간대별 상이', links:[A('예약', LINKS.shard)]}),
+    P('Padella Borough Market', {id:'10', kind:'food', time:'18:00–19:30', name:'Padella (생면 파스타 저녁)', one:'런던에서 줄 서는 파스타집. 예약 불가, 현장 대기 등록',
+      move:'도보 5분', do:['피치 카초 에 페페, 8시간 소고기 라구','대기가 길면 버러마켓 주변 펍으로 대체'], price:'1인 £20–30'}),
+    P('Leman Locke Aldgate', {id:'11', kind:'hotel', time:'20:00', name:'숙소 복귀', one:'불 켜진 타워브리지 건너 걸어가면 약 25분 (야경 덤), 피곤하면 Uber',
+      move:'도보 25분 또는 Uber 10분'}),
+  ],
+  todo:['영국 ETA 승인 메일 2명 다 확인','런던탑 티켓 예매','더 샤드 야경 시간대 예약','폰/카드 비접촉 결제 해외수수료 확인 (둘이 각자 다른 카드로 탭)']
+});
+
+// ======================= DAY 12/19 =======================
+pages.push({key:'d19', md:1219, tab:'12/19 토', city:'런던', title:'12/19 (토) 노팅힐 → 웨스트엔드 → 웨스트민스터 → 윈터 원더랜드',
+  sub:'토요일 = 포토벨로 마켓 가장 큰 날 · 런던 해 지는 시각 15:52',
+  banners:[['','하루가 길어요. 조명은 해진 뒤가 예쁘니, 쇼핑 거리는 낮에 훑고 리젠트 스트리트 천사 조명은 저녁 이동 중에 다시 지나가도 돼요.']],
+  stops:[
+    P('Leman Locke Aldgate', {id:'1', kind:'hotel', time:'08:30', name:'숙소 출발', one:'Aldgate → <b>Circle 선</b> 직행 Notting Hill Gate (약 30분)'}),
+    P('Portobello Road Market', {id:'2', kind:'sight', time:'09:10–10:15', name:'포토벨로 로드 마켓', one:'파스텔톤 집 + 토요일 골동품 시장', move:'Tube Circle 선 약 30분',
+      do:['오전 일찍이 덜 붐빔','소매치기 주의']}),
+    P('The Notting Hill Bookshop', {id:'3', kind:'shop', time:'10:15–10:45', name:'노팅힐 서점', one:'영화 노팅힐의 그 서점 (Blenheim Crescent)', move:'도보 5분'}),
+    P('Cartier New Bond Street', {id:'4', kind:'shop', time:'11:15–12:00', name:'뉴 본드 스트리트 · 까르띠에', one:'까르띠에 매장 외관 리본 장식이 크리스마스 명소',
+      move:'Tube <b>Central 선</b> Notting Hill Gate → Bond Street 약 10분'}),
+    P('Oxford Circus', {id:'5', kind:'shop', time:'12:00–12:30', name:'옥스퍼드 스트리트', one:'메인 쇼핑 거리', move:'도보 10분'}),
+    P('Regent Street London', {id:'6', kind:'sight', time:'12:30–13:00', name:'리젠트 스트리트 (+ 리버티 백화점)', one:'천사 조명 거리. 옆 Liberty 백화점(튜더 양식) 크리스마스 숍 추천', move:'도보 5분'}),
+    P('Stüssy London Soho', {id:'7', kind:'shop', time:'13:00–13:30', name:'Stüssy 소호', one:'시트 리스트', move:'도보 8분'}),
+    P('Maison Bertaux', {id:'8', kind:'dessert', time:'13:30–14:00', name:'Maison Bertaux (스콘)', one:'1871년 소호 파티세리. "스콘 맛집" 후보. 작고 붐빔', move:'도보 3분',
+      do:['스콘 + 클로티드 크림','점심 겸 간단히 먹고 저녁을 윈터 원더랜드에서']}),
+    P('Bancone Covent Garden', {id:'9', kind:'food', time:'14:00–15:00', name:'Bancone (생면 파스타 점심)', one:'저장목록에 있던 곳. 어제 Padella 갔으면 여긴 선택으로', move:'도보 10분', alt:true,
+      do:['실크 손수건 파스타(버터·꿀)','예약 권장']}),
+    P('Covent Garden Market', {id:'10', kind:'sight', time:'15:00–15:30', name:'코벤트 가든', one:'대형 트리, 마켓 홀 장식', move:'도보 3분', wc:'마켓 지하 유료/무료 화장실'}),
+    P('Big Ben', {id:'11', kind:'sight', time:'15:45–16:15', name:'빅벤 · 국회의사당 (노을)', one:'Whitehall 따라 걸어 내려가면 트라팔가 광장 → 빅벤. 15:52 노을',
+      move:'도보 15분 (트라팔가 광장 경유)', do:['웨스트민스터 브리지 위에서 빅벤 샷','웨스트민스터 사원 내부는 토요일 오후 일찍 닫음 → 외관만']}),
+    P('Westminster Abbey', {id:'11b', kind:'sight', time:'외관만', name:'웨스트민스터 사원', one:'토요일 관람 시간 짧음 (공식 확인)', alt:true, links:[A('운영시간', LINKS.abbey)]}),
+    P('London Eye', {id:'12', kind:'sight', time:'16:30–17:15', name:'런던아이 (야경)', one:'시간대 예약 필수. 한 바퀴 30분', move:'다리 건너 도보 5분',
+      links:[A('예약', LINKS.eye)], price:'약 £30–45, 날짜별 상이'}),
+    P('Hyde Park Winter Wonderland', {id:'13', kind:'sight', time:'17:45–21:00', name:'하이드파크 윈터 원더랜드 (저녁 식사 포함)', one:'2026.11.19–2027.1.3, 11:00–22:00. <b>모든 입장객 티켓 필수</b> (오프피크는 무료지만 예약 필요)',
+      move:'Tube Jubilee Westminster → Green Park, 환승 Piccadilly → Hyde Park Corner (약 15분)',
+      do:['토요일 저녁이라 붐빔, 입장 시간대 미리 예약','푸드 스톨에서 저녁 (소시지, 츄로스, 뱅쇼)','놀이기구·아이스링크는 따로 유료'], links:[A('티켓 안내', LINKS.ww)]}),
+    P('Leman Locke Aldgate', {id:'14', kind:'hotel', time:'21:15', name:'숙소 복귀', one:'Piccadilly → Holborn 환승 Central → Liverpool Street, 또는 Uber 30–40분 (토요일 밤 요금 상승)',
+      move:'Tube 약 35분'}),
+    P('Anna + Nina London', {id:'x1', kind:'shop', time:'선택', name:'Anna + Nina', one:'시트 크리스마스 스팟 리스트. 동선 근처면 들르기', alt:true}),
+  ],
+  todo:['런던아이 시간대 예약 (16:30 전후)','윈터 원더랜드 입장 시간대 예약','Bancone 갈 거면 예약','Abbey 내부를 꼭 보고 싶으면 오전으로 옮기기 (그럼 노팅힐을 줄여야 함)']
+});
+
+// ======================= DAY 12/20 =======================
+pages.push({key:'d20', md:1220, tab:'12/20 일', city:'런던→파리', title:'12/20 (일) 유로스타 복귀 → 오페라 일대 저녁',
+  sub:'숙소: Citadines Opéra Paris (18 Rue Favart) · 오늘부터 4박 · 파리 자유시간 16:00부터',
+  banners:[['red','<b>유로스타 런던 12:01 출발</b> → St Pancras 10:30–10:45 도착 목표 (75–90분 전). 프랑스(쉥겐) 입국심사가 런던 출발 전에 있어요. EES 얼굴/지문 등록 단말기를 지날 수 있으니 여유 있게.'],
+           ['','일요일 아침 시간이 남으면: 숙소에서 북쪽 20분 <b>Columbia Road Flower Market</b>(일요일 08:00–15:00, 12월엔 크리스마스 트리·리스). 체크아웃 시간과 겹치면 생략.']],
+  stops:[
+    P('Columbia Road Flower Market', {id:'0', kind:'sight', time:'08:30–09:30', name:'Columbia Road 꽃시장 (선택)', one:'일요일만 열리는 꽃시장', alt:true}),
+    P('Leman Locke Aldgate', {id:'1', kind:'hotel', time:'09:45', name:'체크아웃', one:'Aldgate East → Hammersmith &amp; City 선 → King\'s Cross St Pancras (약 20분) · Uber 20–30분'}),
+    P('St Pancras International', {id:'2', kind:'move', time:'10:30 도착 · 12:01 출발', name:'St Pancras (Eurostar)', one:'영국 출국은 심사 없음 → 프랑스 입국심사', lat:51.5310, lng:-0.1260,
+      move:'Tube 약 20분', links:[A('Eurostar 체크인', LINKS.eurostar), A('EES 안내', LINKS.ees)], wc:'터미널 안 있음'}),
+    P('Gare du Nord', {id:'3', kind:'move', time:'15:29 도착', name:'파리 북역', one:'짐 많으면 택시(10–15분, €15–20)가 편해요', lat:48.8809706, lng:2.3553,
+      do:['지하철이면: Metro 4 → Strasbourg-Saint-Denis 환승 8·9 → Richelieu-Drouot (약 20분)','<b>Navigo 주간권</b> 살 거면 북역 창구에서 (사진 1장 필요, 월–일 유효) → 개요 탭 교통 참고']}),
+    P('Citadines Opéra Paris', {id:'4', kind:'hotel', time:'16:00–16:30', name:'Citadines Opéra (체크인)', one:'18 Rue Favart, 2구. Richelieu-Drouot 역 2분', lat:48.8713615, lng:2.3383027,
+      do:['로비에서 오늘 동선: 전부 도보 15분 이내']}),
+    P('Galeries Lafayette Haussmann', {id:'5', kind:'shop', time:'16:45–18:00', name:'갤러리 라파예트 (돔 트리 + 루프탑)', one:'유리 돔 아래 대형 트리, 쇼윈도. 무료 루프탑에서 오페라·에펠 야경',
+      move:'도보 10분', do:['일요일 영업시간 짧을 수 있어요 (구글맵 확인)','루프탑 겨울 운영시간은 날씨 따라 변동'], wc:'있음'}),
+    P('Palais Garnier', {id:'6', kind:'sight', time:'18:00–18:15', name:'오페라 가르니에 (외관 야경)', one:'내부 관람은 12/23 낮에', move:'도보 3분'}),
+    P('Place Vendôme', {id:'7', kind:'sight', time:'18:30–19:00', name:'방돔 광장 · 리츠', one:'Rue de la Paix 따라 내려가면 방돔. 광장 크리스마스 트리 + 주얼리 메종 장식',
+      move:'도보 8분', do:['리츠 파리 외관 (Bar Hemingway는 드레스코드·대기 있음)']}),
+    P('Chanel 31 rue Cambon Paris', {id:'8', kind:'shop', time:'19:00–19:15', name:'샤넬 본점 31 Rue Cambon', one:'쇼윈도. 일요일 11–19시 (구글맵)', move:'도보 3분'}),
+    P('Bouillon Chartier Grands Boulevards', {id:'9', kind:'food', time:'19:30–21:00', name:'Bouillon Chartier (저녁)', one:'1896년 대형 식당. 싸고 클래식한 프렌치. 예약 불가, 줄 빨리 빠짐',
+      move:'도보 15분 또는 Metro 8 Madeleine → Grands Boulevards',
+      do:['에스카르고, 어니언 수프, 뵈프 부르기뇽, 콩피 드 카나르','테이블보에 주문 적어줌'], price:'1인 €20–30', wc:'있음'}),
+  ],
+  todo:['유로스타 런던→파리 티켓 확인','Citadines 체크인 시간·키 수령 방법 확인 (늦으면 연락)','Navigo 주간권 살지 결정 (사진 준비)','베르사유 12/22 09:00 티켓 예매 됐는지 확인']
+});
+
+// ======================= DAY 12/21 =======================
+pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (월) 몽마르트(오전) → 튈르리 → 샹젤리제 → 개선문 야경',
+  sub:'월요일: 베르사유·오르세 휴관이라 시내 데이. 루브르는 월요일 열어요 (선택).',
+  banners:[['','몽마르트는 해 있을 때(오전). 저녁엔 조명이 예쁜 서쪽(콩코르드·몽테뉴·샹젤리제·개선문)으로 이동. 마지막에 RER A 한 정거장(Étoile → Auber)이면 숙소 근처.']],
+  stops:[
+    P('Maison Marques Paris', {id:'1', kind:'dessert', time:'08:15–09:00', name:'Maison Marques (애플파이 아침)', one:'시트의 애플파이 집. 매일 07:00–20:30',
+      lat:48.8817557, lng:2.3162767, addr:'6 Rue de Lévis, 75017',
+      move:'Metro 3 Quatre-Septembre/Opéra → Villiers (환승 없음, 약 12분)'}),
+    P('Basilique du Sacré-Cœur de Montmartre', {id:'2', kind:'sight', time:'09:30–10:15', name:'사크레쾨르 대성당', one:'무료. 계단 위 파리 전경. 오전이라 덜 붐빔',
+      move:'Metro 2 Villiers → Anvers (환승 없음 8분) + 푸니쿨라(지하철 티켓) 또는 계단',
+      do:['입구 앞 실팔찌 강매 무시하고 지나가기']}),
+    P('Place du Tertre', {id:'3', kind:'sight', time:'10:15–11:15', name:'테르트르 광장 · 몽마르트 골목', one:'화가 광장 → Rue de l\'Abreuvoir → La Maison Rose 사진 → 사랑해 벽(Abbesses)', move:'도보 3분'}),
+    P('Le Consulat Montmartre', {id:'4', kind:'food', time:'11:45–13:00', name:'Le Consulat (점심)', one:'몽마르트 모퉁이 비스트로. 12:00 오픈', move:'도보 3분',
+      do:['크로크무슈, 어니언 수프, 오늘의 메뉴','관광지 가격이라 맛보다 분위기'], hours:'매일 12:00–22:00 (구글맵)'}),
+    P('Le Grenier à Pain Abbesses', {id:'5', kind:'dessert', time:'13:00–13:15', name:'Le Grenier à Pain (바게트 트라디시옹)', one:'"바게트는 트라디시옹" 미션. 파리 바게트 대회 수상 경력. <b>화요일 휴무</b>',
+      move:'도보 8분', do:['Baguette Tradition 하나 사서 뜯으며 걷기'], hours:'수–월 07:00–19:30, 화 휴무 (구글맵)'}),
+    P('Marché de Noël Tuileries Paris', {id:'6', kind:'sight', time:'13:45–15:00', name:'튈르리 정원 크리스마스 마켓', one:'파리 최대 크리스마스 마켓. 11:00–23:30 경. 입장 무료, 놀이기구 유료',
+      lat:48.8638478, lng:2.3308307, move:'Metro 12 Abbesses → Concorde (환승 없음, 약 15분)',
+      do:['뱅쇼, 라클렛, 츄로스','관람차에서 콩코르드·에펠 전망'], links:[A('파리시 안내', LINKS.tuileries)]}),
+    P('Le Café Marly Paris', {id:'7', kind:'dessert', time:'15:00–16:00', name:'Le Café Marly (커피·디저트)', one:'저장목록의 파리 카페. 루브르 회랑 테라스, 유리 피라미드 바로 앞',
+      lat:48.8616689, lng:2.3359927, move:'정원 따라 도보 10분', hours:'매일 08:30–02:00 (구글맵)',
+      do:['루브르 내부를 보려면 여기서 바로 (월요일 개관, 시간 예약 필수). 그럼 아래 몽테뉴는 축소'], links:[A('루브르 예약', LINKS.louvre)]}),
+    P('Pont Alexandre III', {id:'8', kind:'sight', time:'16:30–16:55', name:'알렉상드르 3세 다리 (노을)', one:'파리에서 가장 화려한 다리 + 에펠탑 뷰. 16:55 노을',
+      move:'콩코르드 경유 도보 20분 또는 Metro 1 Tuileries → Champs-Élysées-Clemenceau'}),
+    P('Dior 30 Avenue Montaigne Paris', {id:'9', kind:'shop', time:'17:10–17:45', name:'Dior 30 Montaigne (조명 파사드)', one:'몽테뉴 거리 크리스마스 조명 + 디올 본점 외관', lat:48.866847, lng:2.3063837,
+      move:'도보 10분'}),
+    P('Le Relais de l\'Entrecôte Marbeuf', {id:'10', kind:'food', time:'18:30–19:45', name:'Le Relais de l\'Entrecôte (저녁)', one:'메뉴 하나: 샐러드 + 비밀 소스 스테이크 + 감자튀김 (리필). 예약 불가, 18:30 오픈 맞춰 가기',
+      move:'샹젤리제 걸어 올라가며 도보 10분', price:'1인 €35 정도', hours:'점심 12:00–14:30, 저녁 18:30–23:00 (구글맵)'}),
+    P('Ladurée Champs-Élysées', {id:'10b', kind:'dessert', time:'선택', name:'Ladurée 샹젤리제', one:'마카롱 테이크아웃. 08:00–21:30', alt:true}),
+    P('The Peninsula Paris', {id:'11', kind:'sight', time:'20:00–20:20', name:'더 페닌슐라 파리 (Winter Gala)', one:'시트의 크리스마스 스팟. 로비·외관 겨울 장식 구경', move:'도보 12분'}),
+    P('Arc de Triomphe', {id:'12', kind:'sight', time:'20:30–21:30', name:'개선문 전망대 (야경)', one:'10–3월 11:00–22:30 (마감 45분 전 입장 종료 확인). 샹젤리제 불빛 일직선',
+      move:'도보 5분 (지하도로 입장)', links:[A('공식/예매', LINKS.arc)], price:'약 €22'}),
+    P('Citadines Opéra Paris', {id:'13', kind:'hotel', time:'21:45', name:'숙소 복귀', one:'<b>RER A</b> Charles de Gaulle-Étoile → Auber 한 정거장 (약 5분) + 도보 10분', lat:48.8713615, lng:2.3383027}),
+  ],
+  todo:['개선문 야경 시간 예매 (선택, 현장 구매도 가능)','루브르 갈 거면 시간 예약','오늘 밤 내일 베르사유 티켓·기차 확인']
+});
+
+// ======================= DAY 12/22 =======================
+pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 베르사유 하루 → 노트르담 → 생제르맹 저녁',
+  sub:'화요일: 베르사유 열고(월요일 휴관) 루브르 닫는 날이라 베르사유에 딱 맞아요',
+  banners:[['red','<b>궁전은 시간 지정 예약 필수</b>. 09:00 첫 타임 추천. 공식 2026 달력엔 09:00–18:30 으로 나오지만 겨울 17:30 마감 정보도 있으니 예매 화면에서 확인. 정원은 겨울 무료(분수 쇼 없음).'],
+           ['blue','교통: 2026년부터 <b>metro-train-RER 티켓 €2.55 한 장</b>으로 베르사유까지 가요 (공항만 예외). Navigo 주간권도 포함.']],
+  stops:[
+    P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'07:45', name:'출발 (아침은 가는 길에)', one:'근처 빵집에서 크루아상', lat:48.8713615, lng:2.3383027}),
+    P('Gare Saint-Lazare', {id:'2', kind:'move', time:'08:05', name:'생라자르역 → 베르사유 리브 드루아트', one:'Transilien L 선, 약 35분 → 역에서 궁전까지 도보 18분',
+      lat:48.8760701, lng:2.3263939, move:'도보 12분',
+      do:['대안: RER C (Invalides 등) → Versailles Château Rive Gauche, 궁전까지 도보 10분 (더 가까움). 구글맵이 그날 빠른 쪽 알려줌']}),
+    P('Château de Versailles', {id:'3', kind:'sight', time:'09:00–11:30', name:'베르사유 궁전', one:'거울의 방, 왕의 아파트, 왕비의 침실', move:'기차 35분 + 도보 18분',
+      do:['오디오 가이드 앱 미리 받기','큰 가방은 보관소 (기내용 크기 이상 반입 불가)'], links:[A('운영 정보', LINKS.versailles), A('티켓', LINKS.versaillesTix)], wc:'입구 쪽 있음'}),
+    P('Ore Ducasse au Château de Versailles', {id:'4', kind:'food', time:'11:45–12:45', name:'Ore – Ducasse (궁전 안 점심)', one:'알랭 뒤카스의 궁전 내 레스토랑. 사람 몰리기 전 이른 점심. 월요일 휴무',
+      move:'궁전 안 Pavillon Dufour', price:'1인 €35–60', do:['예약 권장']}),
+    P('Château de Versailles gardens', {id:'5', kind:'sight', time:'13:00–15:30', name:'정원 → 트리아농 · 왕비의 촌락', one:'정원 걸어서 or 꼬마기차. 트리아농은 12:00부터',
+      lat:48.8116, lng:2.1103, do:['Petit Trianon 안 Angelina에서 핫초코·몽블랑 (화요일 영업, 구글맵 확인)','15:30에는 역으로 출발']}),
+    P('Notre-Dame de Paris', {id:'6', kind:'sight', time:'16:45–17:45', name:'노트르담 대성당', one:'무료. 화요일 07:55–19:00 (구글맵). 72시간 전부터 시간 예약 가능, 없어도 줄 서면 입장',
+      move:'RER C Versailles Château Rive Gauche → Saint-Michel Notre-Dame (환승 없음, 약 40분)', links:[A('공식', LINKS.notredame)]}),
+    P('Hôtel de Ville Paris', {id:'7', kind:'sight', time:'17:45–18:15', name:'파리 시청 · 센강 야경', one:'시청 앞 크리스마스 장식. 다리 건너 산책', move:'도보 8분', alt:true}),
+    P('Le Procope Paris', {id:'8', kind:'food', time:'19:00–20:30', name:'Le Procope (저녁)', one:'1686년 문을 연, 파리에서 가장 오래된 카페 레스토랑. 코코뱅, 송아지 머리 요리 등 클래식',
+      lat:48.8530, lng:2.3389, move:'생미셸 다리 건너 도보 12분', do:['생제르맹 데 프레 크리스마스 조명 산책 곁들이기','예약 권장'], price:'1인 €35–50'}),
+    P('Citadines Opéra Paris', {id:'9', kind:'hotel', time:'21:00', name:'숙소 복귀', one:'Metro 4 Odéon → Strasbourg-Saint-Denis 환승 8/9 → Richelieu-Drouot, 또는 Uber 15분', lat:48.8713615, lng:2.3383027}),
+  ],
+  todo:['베르사유 09:00 시간 지정 티켓 2장','Ore 점심 예약 (선택)','Le Procope 저녁 예약','노트르담 시간 예약 (방문 72시간 전 = 12/19부터 열림, 선택)']
+});
+
+// ======================= DAY 12/23 =======================
+pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (수) 디저트 투어 + 마레 → 가르니에 → 마지막 밤 센강',
+  sub:'파리 마지막 날. 내일 06:30 출발이라 22시 전 복귀 목표',
+  banners:[['','저녁 순서: 18:00 Café de la Paix 저녁 → Metro 9 → 19:45 바토무슈 승선 → 21:00 에펠 반짝임을 배 위에서 → Metro 9 한 번에 숙소 앞(Richelieu-Drouot).']],
+  stops:[
+    P('Tapisserie patisserie Paris', {id:'1', kind:'dessert', time:'08:45–09:30', name:'Tapisserie (베이비슈 · 타르트)', one:'시트의 "베이비슈? 맛집". 평일 08:30 오픈',
+      lat:48.8535421, lng:2.3799766, addr:'65 Rue de Charonne, 75011',
+      move:'Metro 8 Richelieu-Drouot → Ledru-Rollin (환승 없음, 약 15분)', hours:'월–금 08:30–19:00 (구글맵)'}),
+    P('Merci 111 Boulevard Beaumarchais', {id:'2', kind:'shop', time:'10:30–11:15', name:'Merci 편집숍', one:'입구 빨간 피아트가 상징. 리빙·문구·향수. 평일 10:30 오픈',
+      move:'바스티유 지나 도보 15분 (오픈 전 바스티유 광장 한 바퀴)', hours:'월–금 10:30–20:00, 주말 10:00–20:00 (구글맵)'}),
+    P('Place des Vosges', {id:'3', kind:'sight', time:'11:20–11:45', name:'보주 광장', one:'파리에서 가장 오래된 광장, 회랑 산책', move:'도보 8분'}),
+    P('Brigat patisserie Paris', {id:'4', kind:'dessert', time:'11:45–12:15', name:'Brigat\' (피스타치오 밀푀유)', one:'보주 광장 바로 옆. 팽오쇼콜라·브리오슈도 인기. <b>화장실 없음</b>(리뷰)',
+      lat:48.8560543, lng:2.3670498, addr:'6 Rue du Pas de la Mule, 75003', move:'도보 2분', hours:'화–금 07:30–20:00 (구글맵)', wc:'없음 → 보주 광장 들어가기 전 해결'}),
+    P('Breizh Café Marais Vieille du Temple', {id:'5', kind:'food', time:'12:30–13:45', name:'Breizh Café (갈레트 점심)', one:'마레 대표 크레프·갈레트집. 매일 09:00–23:00',
+      move:'Rue des Francs-Bourgeois 따라 도보 10분 (쇼핑하며)', do:['갈레트 + 브르타뉴 시드르','예약 권장 (점심 줄 김)']}),
+    P("L'As du Fallafel", {id:'5b', kind:'food', time:'대안', name:"L'As du Fallafel", one:'Rue des Rosiers 팔라펠 피타. 줄 길지만 빨리 빠짐. 토요일 휴무', alt:true}),
+    P('Palais Garnier', {id:'6', kind:'sight', time:'14:30–15:45', name:'오페라 가르니에 내부', one:'대계단, 샤갈 천장, 그랑 푸아예. 공연·리허설 날은 일부 닫힘',
+      move:'Metro 8 Saint-Sébastien–Froissart (또는 Chemin Vert) → Opéra (환승 없음 약 15분)', links:[A('관람 예약', LINKS.garnier)], price:'약 €15–20'}),
+    P('Printemps Haussmann', {id:'7', kind:'shop', time:'16:00–17:00', name:'프랭탕 쇼윈도 + 루프탑 노을', one:'크리스마스 쇼윈도(인형 연출) + 무료 테라스에서 16:57 노을',
+      move:'도보 5분', wc:'있음'}),
+    P('Citadines Opéra Paris', {id:'8', kind:'hotel', time:'17:15–17:50', name:'숙소에서 짐 정리', one:'내일 새벽 출발. 쇼핑백 정리', lat:48.8713615, lng:2.3383027, move:'도보 10분'}),
+    P('Café de la Paix Paris', {id:'9', kind:'food', time:'18:00–19:15', name:'Café de la Paix (마지막 저녁)', one:'1862년, 가르니에 맞은편 그랜드 카페. 매일 08:00–23:00',
+      move:'도보 7분', do:['클래식 프렌치 코스나 밀푀유 (이 집 밀푀유 유명)'], price:'1인 €45–70'}),
+    P("Bateaux Mouches Pont de l'Alma", {id:'10', kind:'sight', time:'19:45–21:10', name:'바토무슈 센강 유람선 + 에펠 반짝임', one:'약 1시간 10분. 21:00 반짝임을 배 위에서',
+      move:'Metro 9 Havre-Caumartin → Alma-Marceau (환승 없음, 약 12분)', links:[A('시간표/예매', LINKS.bateaux)], price:'성인 약 €17–20'}),
+    P('Citadines Opéra Paris', {id:'11', kind:'hotel', time:'21:40', name:'숙소 복귀 · 일찍 자기', one:'Metro 9 Alma-Marceau → Richelieu-Drouot 환승 없음 (약 15분)', lat:48.8713615, lng:2.3383027}),
+  ],
+  todo:['가르니에 관람 시간 예약','Breizh Café 점심 예약','바토무슈 19:45 전후 출발편 확인','택시 내일 06:30 예약 (G7 앱, 예약비 별도) 또는 Uber 예약','공항에서 택스리펀(PABLO) 할 영수증·여권 모아두기']
+});
+
+// ======================= DAY 12/24 =======================
+pages.push({key:'d24', md:1224, tab:'12/24 목', city:'출국', title:'12/24 (목) CDG 10:10 출발',
+  sub:'국제선 3시간 전 도착 = 07:10. 크리스마스이브 이른 아침이라 길은 비교적 한산',
+  stops:[
+    P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'06:30', name:'체크아웃 · 출발', one:'키 반납 방법 전날 확인', lat:48.8713615, lng:2.3383027}),
+    P('Roissybus Opéra', {id:'2', kind:'move', time:'(대안) 06:30', name:'Roissybus 정류장 (Rue Scribe)', one:'숙소에서 도보 7분. CDG까지 60–75분. 공항 티켓 별도 요금(IDFM 앱에서 구매)',
+      alt:true, do:['둘이면 택시와 가격 차이 크지 않음 → 짐 많으면 택시 추천']}),
+    P('Aéroport Paris-Charles de Gaulle', {id:'3', kind:'move', time:'07:15 도착 · 10:10 출발', name:'CDG 공항', one:'택시 정액 €56 (오른쪽 강변 Right Bank ↔ CDG, 2026 고시). 약 40–50분',
+      lat:49.0097, lng:2.5479, move:'택시 약 45분',
+      do:['택스리펀: 체크인 <b>전에</b> PABLO 키오스크에서 영수증 바코드 스캔','미국 재입국 서류 원본은 손가방에','항공사 터미널 번호 예약확인서에서 확인'], links:[A('택시 정액 고시', LINKS.taxi)]}),
+  ],
+  todo:['G7/Uber 06:30 픽업 예약','택스리펀 서류','미국 재입국 서류 손가방','숙소 두고 온 것 확인 (충전기·어댑터)']
+});
+
+// ======================= INFO: 교통 =======================
+pages.push({key:'transport', tab:'교통', title:'교통: 무엇을 사고 어디서 쓰나',
+  sub:'요약: 파리는 앱/Navigo Easy 에 티켓 충전, 런던은 그냥 카드·폰 탭.',
+  cards:[
+    ['파리: 기본 방법', `<ul>
+<li><b>metro-train-RER 티켓 €2.55</b> (2026). 거리 상관없이 1회권, 베르사유 포함, <b>공항만 별도</b>.</li>
+<li>살 곳: <b>Île-de-France Mobilités(IDFM) 앱</b>이나 <b>Bonjour RATP 앱</b>에서 폰에 충전. 아이폰은 Apple Wallet 에 Navigo 카드 추가 가능. 실물이 편하면 역 창구에서 <b>Navigo Easy</b> 카드(€2) 사서 충전.</li>
+<li><b>은행카드 바로 탭은 아직 거의 안 돼요</b> (2026년 일부 노선·버스만, 할증 요금). 지하철은 앱/카드로.</li>
+</ul><a target="_blank" rel="noopener" href="${LINKS.idfm}">IDFM 2026 요금표</a>`],
+    ['파리: Navigo 주간권 (선택)', `<ul>
+<li>€32.40 (2026), <b>월–일</b> 단위, 베르사유·CDG 공항 포함 전 구역 무제한.</li>
+<li>우리 일정: 12/21(월)–12/24(목) 4일에 해당. 하루 4–5번 타고, 마지막 날 RER B 로 공항 가면 이득. <b>택시로 공항</b> 가면 1회권과 비슷.</li>
+<li>Navigo Découverte 카드 €5 + 증명사진(2.5×3cm) 필요. 북역 창구에서 12/20 구매 가능.</li>
+</ul><a target="_blank" rel="noopener" href="${LINKS.navigoweek}">주간권 안내</a>`],
+    ['런던', `<ul>
+<li>Oyster 필요 없음. <b>비접촉 신용카드나 애플페이로 개찰구 탭</b>.</li>
+<li>하루 상한 Zone 1–2 <b>£8.90</b> (2026), 아무리 타도 그 이상 안 나감.</li>
+<li><b>둘이 각자 다른 카드/폰</b>으로 찍어야 상한이 따로 적용돼요. 같은 카드 두 번 찍으면 안 됨.</li>
+<li>들어갈 때와 나올 때 같은 카드로 탭.</li>
+</ul><a target="_blank" rel="noopener" href="${LINKS.tfl}">TfL 안내</a>`],
+    ['우버 vs 대중교통', `<table class="cmp">
+<tr><th></th><th>대중교통</th><th>Uber/택시</th></tr>
+<tr><td>파리 시내 1구간</td><td>€2.55/인, 15–25분</td><td>€12–25, 10–25분 (러시아워 막힘)</td></tr>
+<tr><td>Montparnasse → 북역</td><td>Metro 4 직행 25분</td><td>€25–35</td></tr>
+<tr><td>CDG ↔ 시내</td><td>RER B / Roissybus 공항 티켓</td><td><b>택시 정액</b> 우안 €56 · 좌안 €65</td></tr>
+<tr><td>런던 시내</td><td>탭, 일 상한 £8.90</td><td>£15–35, 토요일 밤 할증</td></tr>
+</table>
+<p>추천: 낮엔 지하철 (대부분 환승 0–1회로 짜둠), 짐 있는 이동(12/17 공항, 12/20 북역→숙소, 12/24 공항)과 밤 늦게는 택시/Uber. 파리 택시는 <b>G7 앱</b>도 좋아요.</p>`],
+    ['추천 앱', `<ul>
+<li><b>Citymapper</b>: 파리·런던 둘 다, 출구 번호·몇 번째 칸까지</li>
+<li><b>IDFM 또는 Bonjour RATP</b>: 파리 티켓</li>
+<li><b>TfL Go</b>: 런던 지하철</li>
+<li><b>Uber</b>, <b>G7</b>(파리 택시), <b>Bolt</b></li>
+<li><b>Eurostar</b>: 티켓 QR</li>
+</ul>`],
+    ['안전', `<ul>
+<li>소매치기 많은 곳: 에펠·트로카데로, 사크레쾨르 계단, Metro 1·4호선, 북역, 포토벨로, 코벤트가든.</li>
+<li>서명·설문 요청, 실팔찌, 땅에서 반지 줍는 척 → 무시하고 지나가기.</li>
+<li>폰은 테이블 위에 두지 않기 (카페 테라스).</li>
+</ul>`],
+  ]
+});
+
+// ======================= INFO: 준비물·서류 =======================
+pages.push({key:'prep', tab:'서류·준비', title:'서류 · 유로스타 · 화장실 · 체크리스트',
+  sub:'체크 표시는 이 기기에 저장돼요.',
+  cards:[
+    ['유로스타 타기 전', `<ul>
+<li><b>여권</b> (복수국적이면 <b>ETA 신청한 그 여권</b>으로 계속 통일)</li>
+<li><b>UK ETA</b> 둘 다 (여권에 전자 연결, 따로 출력 불필요. 승인 메일은 보관)</li>
+<li>티켓 QR (Eurostar 앱 / PDF)</li>
+<li>도착 시간: 출발 <b>75분 전</b> 권장, <b>30분 전 게이트 마감</b>. 성수기라 90분 잡기</li>
+<li>보안검색 있지만 액체 제한 없음. 짐 1인 큰 가방 2 + 작은 가방 1</li>
+<li>EU 국경에서 EES(얼굴·지문 등록) 단말기 들를 수 있음</li>
+</ul><a target="_blank" rel="noopener" href="${LINKS.eurostar}">체크인 안내</a> · <a target="_blank" rel="noopener" href="${LINKS.ees}">EES</a> · <a target="_blank" rel="noopener" href="${LINKS.eta}">UK ETA</a>`],
+    ['화장실', `<ul>
+<li>파리 길거리 <b>사니세트</b>(공중화장실)는 무료, 400곳 이상. 찾기: <a target="_blank" rel="noopener" href="${LINKS.toiletsParis}">Paris Public Toilets (웹, 시 공개데이터)</a> · <a target="_blank" rel="noopener" href="${LINKS.toiletsParisArt}">무료 화장실 지도 기사</a> · 앱 <b>ICI Toilettes</b></li>
+<li>런던: <a target="_blank" rel="noopener" href="${LINKS.toiletsLondon}">Great British Public Toilet Map</a></li>
+<li>확실한 곳: 백화점(봉마르셰, 라파예트, 프랭탕, 리버티), 박물관, 식당 식사 때 꼭</li>
+<li><b>Brigat 은 화장실 없음</b> (리뷰). 디저트집·작은 카페는 없거나 손님 전용인 곳 많음</li>
+<li>역·일부 화장실 유료 €0.5–2 → 동전 조금</li>
+</ul>`],
+    ['예약해야 하는 것', `<ul>
+<li>베르사유 12/22 09:00 (필수)</li>
+<li>윈터 원더랜드 12/19 입장 시간대 (필수)</li>
+<li>런던아이 12/19 16:30 전후</li>
+<li>더 샤드 12/18 야경</li>
+<li>런던탑 12/18</li>
+<li>가르니에 12/23 14:30</li>
+<li>바토무슈 12/23 (현장 가능)</li>
+<li>개선문 12/21 (현장 가능)</li>
+<li>식당: Le Procope, Breizh Café, Bancone (선택: Ore)</li>
+</ul>`],
+    ['그 외', `<ul>
+<li>전원: 프랑스 C/E형, 영국 G형 → 멀티 어댑터</li>
+<li>eSIM: 유럽 전역(프랑스+영국 포함) 하나로</li>
+<li>날씨: 파리·런던 12월 2–8°C, 비 잦음 → 접이식 우산, 방수 신발</li>
+<li>팁: 프랑스는 서비스 포함, 잔돈 정도. 영국 식당은 12.5% 서비스료 붙는 곳 많음 (영수증 확인)</li>
+<li>택스리펀: 같은 매장 같은 날 €100 이상, 여권 필요, 출국 때 공항 PABLO</li>
+</ul>`],
+  ],
+  todos:[
+    {key:'prep-docs', title:'서류', items:['여권 2개 (ETA 신청한 여권)','UK ETA 2명 승인 확인','미국 재입국 서류 <b>원본</b>','항공권·숙소 확인서 PDF 폰에 저장','여행자 보험']},
+    {key:'prep-book', title:'예약', items:['베르사유 12/22 09:00','윈터 원더랜드 12/19','런던아이 12/19','더 샤드 12/18','런던탑 12/18','가르니에 12/23','Le Procope 12/22 19:00','Breizh Café 12/23 12:30','12/24 06:30 공항 택시']},
+    {key:'prep-apps', title:'앱 설치', items:['Citymapper','IDFM 또는 Bonjour RATP (+ Apple Wallet Navigo)','TfL Go','Uber · G7','Eurostar','화장실: ICI Toilettes (파리)','eSIM 설치·활성화']},
+    {key:'prep-pack', title:'짐', items:['멀티 어댑터 (C/E + G)','보조배터리','접이식 우산','편한 방수 신발','동전 조금 (유료 화장실)','크로스백 (소매치기 대비 앞으로 매기)']},
+  ]
+});
+
+window.TRIP = {pages, foot:'운영시간·가격은 2026년 12월 12일 기준 구글맵·공식 사이트에서 확인한 값이고, 연말엔 바뀔 수 있어요. 가기 전날 구글맵 버튼으로 한 번 더 확인하세요.'};
+})();

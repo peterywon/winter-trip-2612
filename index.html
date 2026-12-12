@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="robots" content="noindex, nofollow">
+<title>Paris · London · Dec 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">파리 · 런던 <span>12/17 – 12/24</span></div>
+  <nav id="tabs"></nav>
+</header>
+<main id="app">
+  <section id="mapwrap"><div id="map"></div>
+    <div id="maptools">
+      <a id="gday" target="_blank" rel="noopener">구글맵에서 오늘 동선 열기</a>
+      <button id="fitbtn" type="button">전체 보기</button>
+    </div>
+  </section>
+  <section id="panel"></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="geo.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
