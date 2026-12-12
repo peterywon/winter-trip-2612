@@ -108,9 +108,9 @@ pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
 <tr><td>12/18 (금)</td><td>Leman Locke Aldgate (런던)*</td><td>유로스타 파리북역 09:12 → 런던 10:30</td><td>런던탑 → 타워브리지 → 버러마켓 → 런던브리지 크리스마스 → 더 샤드 야경</td></tr>
 <tr><td>12/19 (토)</td><td>Leman Locke Aldgate*</td><td>—</td><td>노팅힐(토요일 포토벨로 마켓) → 본드·옥스퍼드·리젠트 → 소호 → 코벤트가든 → 빅벤 노을 → 런던아이 → 윈터 원더랜드</td></tr>
 <tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → 방돔·리츠·샤넬 → Bouillon Chartier</td></tr>
-<tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Maison Marques 애플파이 → 몽마르트(오전) → 튈르리 마켓 → Café Marly → 몽테뉴 Dior → 샹젤리제 → 페닌슐라 → 개선문 야경</td></tr>
+<tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Maison Marques 애플파이 → 몽마르트(오전) → Café Marly · 루브르(선택) → 알렉상드르 3세 다리 노을 → 몽테뉴 Dior → 샹젤리제 → 페닌슐라 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
 <tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>베르사유 하루 (궁전 09:00 입장) → 노트르담 → 생제르맹 저녁</td></tr>
-<tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Tapisserie → Merci → 보주광장 → Brigat → 마레 → 가르니에 내부 → 프랭탕 루프탑 → 바토무슈 + 에펠 반짝임</td></tr>
+<tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Tapisserie → Merci → 보주광장 → Brigat → 마레 → 가르니에 내부 → 프랭탕 루프탑 → Café de la Paix 저녁 (일찍 복귀)</td></tr>
 <tr><td>12/24 (목)</td><td>—</td><td>CDG 10:10 출발</td><td>06:30 호텔 출발 (택시 정액 €56)</td></tr>
 </table>
 <p class="sub">* 런던 숙소는 시트의 "1일차 레만 로크 알드게이트" 기준이에요. 다른 곳이면 알려주세요, 동선 다시 맞출게요.</p>
@@ -254,9 +254,10 @@ pages.push({key:'d20', md:1220, tab:'12/20 일', city:'런던→파리', title:'
 });
 
 // ======================= DAY 12/21 =======================
-pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (월) 몽마르트(오전) → 튈르리 → 샹젤리제 → 개선문 야경',
+pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (월) 몽마르트(오전) → 루브르 → 샹젤리제 → 개선문 → 튈르리 크리스마스 마켓(밤)',
   sub:'월요일: 베르사유·오르세 휴관이라 시내 데이. 루브르는 월요일 열어요 (선택).',
-  banners:[['','몽마르트는 해 있을 때(오전). 저녁엔 조명이 예쁜 서쪽(콩코르드·몽테뉴·샹젤리제·개선문)으로 이동. 마지막에 RER A 한 정거장(Étoile → Auber)이면 숙소 근처.']],
+  banners:[['','몽마르트는 해 있을 때(오전). 해 진 뒤엔 서쪽(몽테뉴·샹젤리제·개선문)을 돌고, <b>마지막에 튈르리 크리스마스 마켓을 밤 조명으로</b>. 개선문에서 Metro 1 한 번이면 마켓 입구 (약 10분).'],
+           ['blue','튈르리 마켓은 매일 11:00–23:30 경 (출처마다 23:30/23:45로 다름). 21시 도착이면 1시간 반 정도 여유.']],
   stops:[
     P('Maison Marques Paris', {id:'1', kind:'dessert', time:'08:15–09:00', name:'Maison Marques (애플파이 아침)', one:'시트의 애플파이 집. 매일 07:00–20:30',
       lat:48.8817557, lng:2.3162767, addr:'6 Rue de Lévis, 75017',
@@ -269,25 +270,27 @@ pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (�
       do:['크로크무슈, 어니언 수프, 오늘의 메뉴','관광지 가격이라 맛보다 분위기'], hours:'매일 12:00–22:00 (구글맵)'}),
     P('Le Grenier à Pain Abbesses', {id:'5', kind:'dessert', time:'13:00–13:15', name:'Le Grenier à Pain (바게트 트라디시옹)', one:'"바게트는 트라디시옹" 미션. 파리 바게트 대회 수상 경력. <b>화요일 휴무</b>',
       move:'도보 8분', do:['Baguette Tradition 하나 사서 뜯으며 걷기'], hours:'수–월 07:00–19:30, 화 휴무 (구글맵)'}),
-    P('Marché de Noël Tuileries Paris', {id:'6', kind:'sight', time:'13:45–15:00', name:'튈르리 정원 크리스마스 마켓', one:'파리 최대 크리스마스 마켓. 11:00–23:30 경. 입장 무료, 놀이기구 유료',
-      lat:48.8638478, lng:2.3308307, move:'Metro 12 Abbesses → Concorde (환승 없음, 약 15분)',
-      do:['뱅쇼, 라클렛, 츄로스','관람차에서 콩코르드·에펠 전망'], links:[A('파리시 안내', LINKS.tuileries)]}),
-    P('Le Café Marly Paris', {id:'7', kind:'dessert', time:'15:00–16:00', name:'Le Café Marly (커피·디저트)', one:'저장목록의 파리 카페. 루브르 회랑 테라스, 유리 피라미드 바로 앞',
-      lat:48.8616689, lng:2.3359927, move:'정원 따라 도보 10분', hours:'매일 08:30–02:00 (구글맵)',
-      do:['루브르 내부를 보려면 여기서 바로 (월요일 개관, 시간 예약 필수). 그럼 아래 몽테뉴는 축소'], links:[A('루브르 예약', LINKS.louvre)]}),
+    P('Le Café Marly Paris', {id:'6', kind:'dessert', time:'13:45–14:30', name:'Le Café Marly (커피·디저트)', one:'저장목록의 파리 카페. 루브르 회랑 테라스, 유리 피라미드 바로 앞',
+      lat:48.8616689, lng:2.3359927, move:'Metro 12 Abbesses → Concorde (환승 없음 15분) + 튈르리 정원 가로질러 도보 12분 (낮의 마켓 분위기 슬쩍 보기)', hours:'매일 08:30–02:00 (구글맵)'}),
+    P('Musée du Louvre', {id:'7', kind:'sight', time:'14:30–16:15', name:'루브르 박물관 (선택)', one:'월요일 개관. 시간 예약 필수. 모나리자·밀로의 비너스·사모트라케의 니케 위주로 1시간 반',
+      lat:48.860611, lng:2.337644, alt:true, move:'도보 1분', wiki:['루브르 박물관','Louvre'],
+      do:['안 들어가면 이 시간에 숙소에서 잠깐 쉬었다 나오기 (저녁이 길어요)'], links:[A('루브르 예약', LINKS.louvre)]}),
     P('Pont Alexandre III', {id:'8', kind:'sight', time:'16:30–16:55', name:'알렉상드르 3세 다리 (노을)', one:'파리에서 가장 화려한 다리 + 에펠탑 뷰. 16:55 노을',
-      move:'콩코르드 경유 도보 20분 또는 Metro 1 Tuileries → Champs-Élysées-Clemenceau'}),
+      move:'Metro 1 Palais Royal–Musée du Louvre → Champs-Élysées–Clemenceau (환승 없음 5분) + 도보 5분'}),
     P('Dior 30 Avenue Montaigne Paris', {id:'9', kind:'shop', time:'17:10–17:45', name:'Dior 30 Montaigne (조명 파사드)', one:'몽테뉴 거리 크리스마스 조명 + 디올 본점 외관', lat:48.866847, lng:2.3063837,
       move:'도보 10분'}),
-    P('Le Relais de l\'Entrecôte Marbeuf', {id:'10', kind:'food', time:'18:30–19:45', name:'Le Relais de l\'Entrecôte (저녁)', one:'메뉴 하나: 샐러드 + 비밀 소스 스테이크 + 감자튀김 (리필). 예약 불가, 18:30 오픈 맞춰 가기',
-      move:'샹젤리제 걸어 올라가며 도보 10분', price:'1인 €35 정도', hours:'점심 12:00–14:30, 저녁 18:30–23:00 (구글맵)'}),
+    P('Le Relais de l\'Entrecôte Marbeuf', {id:'10', kind:'food', time:'18:30–19:40', name:'Le Relais de l\'Entrecôte (저녁)', one:'메뉴 하나: 샐러드 + 비밀 소스 스테이크 + 감자튀김 (리필). 예약 불가, 18:30 오픈 맞춰 가기',
+      move:'샹젤리제 조명 걸으며 도보 10분', price:'1인 €35 정도', hours:'점심 12:00–14:30, 저녁 18:30–23:00 (구글맵)'}),
     P('Ladurée Champs-Élysées', {id:'10b', kind:'dessert', time:'선택', name:'Ladurée 샹젤리제', one:'마카롱 테이크아웃. 08:00–21:30', alt:true}),
-    P('The Peninsula Paris', {id:'11', kind:'sight', time:'20:00–20:20', name:'더 페닌슐라 파리 (Winter Gala)', one:'시트의 크리스마스 스팟. 로비·외관 겨울 장식 구경', move:'도보 12분'}),
-    P('Arc de Triomphe', {id:'12', kind:'sight', time:'20:30–21:30', name:'개선문 전망대 (야경)', one:'10–3월 11:00–22:30 (마감 45분 전 입장 종료 확인). 샹젤리제 불빛 일직선',
+    P('The Peninsula Paris', {id:'11', kind:'sight', time:'19:45–20:00', name:'더 페닌슐라 파리 (Winter Gala)', one:'시트의 크리스마스 스팟. 로비·외관 겨울 장식 구경', move:'도보 12분'}),
+    P('Arc de Triomphe', {id:'12', kind:'sight', time:'20:05–20:45', name:'개선문 전망대 (야경)', one:'10–3월 11:00–22:30 (마감 45분 전 입장 종료 확인). 샹젤리제 불빛 일직선',
       move:'도보 5분 (지하도로 입장)', links:[A('공식/예매', LINKS.arc)], price:'약 €22'}),
-    P('Citadines Opéra Paris', {id:'13', kind:'hotel', time:'21:45', name:'숙소 복귀', one:'<b>RER A</b> Charles de Gaulle-Étoile → Auber 한 정거장 (약 5분) + 도보 10분', lat:48.8713615, lng:2.3383027}),
+    P('Marché de Noël Tuileries Paris', {id:'13', kind:'sight', time:'21:00–22:30', name:'튈르리 정원 크리스마스 마켓 (밤)', one:'파리 최대 크리스마스 마켓. 조명 켜진 밤이 제일 예뻐요. 입장 무료, 놀이기구 유료',
+      lat:48.8638478, lng:2.3308307, move:'Metro 1 Charles de Gaulle–Étoile → Tuileries (환승 없음, 약 10분)',
+      do:['뱅쇼, 라클렛, 츄로스로 디저트','관람차에서 콩코르드·에펠 야경','밤엔 사람 많아요 → 가방 앞으로'], links:[A('파리시 안내', LINKS.tuileries)]}),
+    P('Citadines Opéra Paris', {id:'14', kind:'hotel', time:'22:45', name:'숙소 복귀', one:'Rue de la Paix 방향 도보 약 18분, 또는 Metro 7 Pyramides → Opéra 한 정거장 + 도보 7분, 또는 Uber', lat:48.8713615, lng:2.3383027}),
   ],
-  todo:['개선문 야경 시간 예매 (선택, 현장 구매도 가능)','루브르 갈 거면 시간 예약','오늘 밤 내일 베르사유 투어 미팅 시간·장소 확인']
+  todo:['개선문 야경 시간 예매 (선택, 현장 구매도 가능)','루브르 갈 거면 14:30 전후 시간 예약','오늘 밤 내일 베르사유 투어 미팅 시간·장소 확인']
 });
 
 // ======================= DAY 12/22 =======================
@@ -327,9 +330,9 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
 });
 
 // ======================= DAY 12/23 =======================
-pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (수) 디저트 투어 + 마레 → 가르니에 → 마지막 밤 센강',
+pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (수) 디저트 투어 + 마레 → 가르니에 → 프랭탕 → 마지막 저녁',
   sub:'파리 마지막 날. 내일 06:30 출발이라 22시 전 복귀 목표',
-  banners:[['','저녁 순서: 18:00 Café de la Paix 저녁 → Metro 9 → 19:45 바토무슈 승선 → 21:00 에펠 반짝임을 배 위에서 → Metro 9 한 번에 숙소 앞(Richelieu-Drouot).']],
+  banners:[['','유람선은 추워서 뺐어요. 저녁은 숙소 근처에서 여유 있게 먹고 일찍 들어가는 일정. 에펠 반짝임을 한 번 더 보고 싶으면 아래 선택 일정(트로카데로, Metro 9 한 번)을 넣으면 돼요.']],
   stops:[
     P('Tapisserie patisserie Paris', {id:'1', kind:'dessert', time:'08:45–09:30', name:'Tapisserie (베이비슈 · 타르트)', one:'시트의 "베이비슈? 맛집". 평일 08:30 오픈',
       lat:48.8535421, lng:2.3799766, addr:'65 Rue de Charonne, 75011',
@@ -347,13 +350,13 @@ pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (�
     P('Printemps Haussmann', {id:'7', kind:'shop', time:'16:00–17:00', name:'프랭탕 쇼윈도 + 루프탑 노을', one:'크리스마스 쇼윈도(인형 연출) + 무료 테라스에서 16:57 노을',
       move:'도보 5분', wc:'있음'}),
     P('Citadines Opéra Paris', {id:'8', kind:'hotel', time:'17:15–17:50', name:'숙소에서 짐 정리', one:'내일 새벽 출발. 쇼핑백 정리', lat:48.8713615, lng:2.3383027, move:'도보 10분'}),
-    P('Café de la Paix Paris', {id:'9', kind:'food', time:'18:00–19:15', name:'Café de la Paix (마지막 저녁)', one:'1862년, 가르니에 맞은편 그랜드 카페. 매일 08:00–23:00',
-      move:'도보 7분', do:['클래식 프렌치 코스나 밀푀유 (이 집 밀푀유 유명)'], price:'1인 €45–70'}),
-    P("Bateaux Mouches Pont de l'Alma", {id:'10', kind:'sight', time:'19:45–21:10', name:'바토무슈 센강 유람선 + 에펠 반짝임', one:'약 1시간 10분. 21:00 반짝임을 배 위에서',
-      move:'Metro 9 Havre-Caumartin → Alma-Marceau (환승 없음, 약 12분)', links:[A('시간표/예매', LINKS.bateaux)], price:'성인 약 €17–20'}),
-    P('Citadines Opéra Paris', {id:'11', kind:'hotel', time:'21:40', name:'숙소 복귀 · 일찍 자기', one:'Metro 9 Alma-Marceau → Richelieu-Drouot 환승 없음 (약 15분)', lat:48.8713615, lng:2.3383027}),
+    P('Café de la Paix Paris', {id:'9', kind:'food', time:'18:30–20:00', name:'Café de la Paix (마지막 저녁)', one:'1862년, 가르니에 맞은편 그랜드 카페. 매일 08:00–23:00',
+      move:'도보 7분', do:['클래식 프렌치 코스나 밀푀유 (이 집 밀푀유 유명)','창가 자리에서 조명 켜진 오페라 가르니에 보면서'], price:'1인 €45–70'}),
+    P('Place du Trocadéro', {id:'10', kind:'sight', time:'(선택) 20:40–21:10', name:'트로카데로 · 에펠 반짝임 21:00', one:'마지막으로 한 번 더 보고 싶으면. 반짝임 5분만 보고 바로 복귀',
+      alt:true, move:'Metro 9 Chaussée d\'Antin–La Fayette → Trocadéro (환승 없음, 약 15분)'}),
+    P('Citadines Opéra Paris', {id:'11', kind:'hotel', time:'20:15 (트로카데로 가면 21:40)', name:'숙소 복귀 · 일찍 자기', one:'Café de la Paix에서 도보 7분. 트로카데로 갔으면 Metro 9 → Richelieu-Drouot 환승 없음', lat:48.8713615, lng:2.3383027}),
   ],
-  todo:['가르니에 관람 시간 예약','Breizh Café 점심 예약','바토무슈 19:45 전후 출발편 확인','택시 내일 06:30 예약 (G7 앱, 예약비 별도) 또는 Uber 예약','공항에서 택스리펀(PABLO) 할 영수증·여권 모아두기']
+  todo:['가르니에 관람 시간 예약','Breizh Café 점심 예약','Café de la Paix 18:30 예약 (선택)','택시 내일 06:30 예약 (G7 앱, 예약비 별도) 또는 Uber 예약','공항에서 택스리펀(PABLO) 할 영수증·여권 모아두기']
 });
 
 // ======================= DAY 12/24 =======================
@@ -439,7 +442,6 @@ pages.push({key:'prep', tab:'서류·준비', title:'서류 · 유로스타 · �
 <li>더 샤드 12/18 야경</li>
 <li>런던탑 12/18</li>
 <li>가르니에 12/23 14:30</li>
-<li>바토무슈 12/23 (현장 가능)</li>
 <li>개선문 12/21 (현장 가능)</li>
 <li>식당: Le Procope, Breizh Café, Bancone (선택: Ore)</li>
 </ul>`],
