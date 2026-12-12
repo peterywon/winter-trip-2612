@@ -1,7 +1,63 @@
 (function(){
 const GEO = window.GEO || {};
 // P(query, extra): place with coordinates looked up from geo.js (pulled from Google Maps)
-const P = (q, o) => Object.assign({q: (GEO[q] && GEO[q].q) || q}, GEO[q] ? {lat: GEO[q].lat, lng: GEO[q].lng, addr: GEO[q].addr} : {}, o);
+// Wikipedia article titles for the photo + description preview: [Korean title, English title]. Either may be missing; the page falls back.
+const W = {
+  'Pullman Paris Montparnasse': [null, 'Montparnasse'],
+  'La Coupole Paris': [null, 'La Coupole (restaurant)'],
+  'Le Bon Marché Rive Gauche': ['봉 마르셰', 'Le Bon Marché'],
+  'Rue Cler Paris': [null, 'Rue Cler'],
+  'Champ de Mars Paris': ['마르스 광장', 'Champ de Mars'],
+  'Place du Trocadéro': ['트로카데로 광장', 'Trocadéro'],
+  'Gare du Nord': ['파리 북역', 'Gare du Nord'],
+  'St Pancras International': ['세인트 판크라스역', 'St Pancras railway station'],
+  'Tower of London': ['런던탑', 'Tower of London'],
+  'Tower Bridge': ['타워 브리지', 'Tower Bridge'],
+  'Borough Market': ['버러 마켓', 'Borough Market'],
+  "London Bridge City Christmas": [null, "Hay's Galleria"],
+  'The View from The Shard': ['더 샤드', 'The Shard'],
+  'Portobello Road Market': ['포토벨로 로드', 'Portobello Road'],
+  'The Notting Hill Bookshop': [null, 'The Notting Hill Bookshop'],
+  'Cartier New Bond Street': [null, 'Bond Street'],
+  'Oxford Circus': ['옥스퍼드 스트리트', 'Oxford Street'],
+  'Regent Street London': ['리젠트 스트리트', 'Regent Street'],
+  'Maison Bertaux': [null, 'Maison Bertaux'],
+  'Covent Garden Market': ['코번트 가든', 'Covent Garden'],
+  'Big Ben': ['빅 벤', 'Big Ben'],
+  'Westminster Abbey': ['웨스트민스터 사원', 'Westminster Abbey'],
+  'London Eye': ['런던 아이', 'London Eye'],
+  'Hyde Park Winter Wonderland': [null, 'Hyde Park Winter Wonderland'],
+  'Columbia Road Flower Market': [null, 'Columbia Road'],
+  'Galeries Lafayette Haussmann': ['갤러리 라파예트', 'Galeries Lafayette Haussmann'],
+  'Palais Garnier': ['오페라 가르니에', 'Palais Garnier'],
+  'Place Vendôme': ['방돔 광장', 'Place Vendôme'],
+  'Bouillon Chartier Grands Boulevards': [null, 'Bouillon Chartier'],
+  'Basilique du Sacré-Cœur de Montmartre': ['사크레쾨르 대성당', 'Sacré-Cœur, Paris'],
+  'Place du Tertre': ['테르트르 광장', 'Place du Tertre'],
+  'Marché de Noël Tuileries Paris': ['튈르리 정원', 'Tuileries Garden'],
+  'Le Café Marly Paris': ['루브르 박물관', 'Louvre'],
+  'Pont Alexandre III': ['알렉상드르 3세 다리', 'Pont Alexandre III'],
+  'Dior 30 Avenue Montaigne Paris': [null, 'Avenue Montaigne'],
+  'Ladurée Champs-Élysées': ['라뒤레', 'Ladurée'],
+  'The Peninsula Paris': [null, 'The Peninsula Paris'],
+  'Arc de Triomphe': ['에투알 개선문', 'Arc de Triomphe'],
+  'Gare Saint-Lazare': ['생라자르역', 'Gare Saint-Lazare'],
+  'Château de Versailles': ['베르사유 궁전', 'Palace of Versailles'],
+  'Château de Versailles gardens': ['프티 트리아농', 'Petit Trianon'],
+  'Notre-Dame de Paris': ['노트르담 대성당 (파리)', 'Notre-Dame de Paris'],
+  'Hôtel de Ville Paris': ['파리 시청', 'Hôtel de Ville, Paris'],
+  'Le Procope Paris': [null, 'Café Procope'],
+  'Merci 111 Boulevard Beaumarchais': [null, null],
+  'Place des Vosges': ['보주 광장', 'Place des Vosges'],
+  "L'As du Fallafel": [null, "L'As du Fallafel"],
+  'Printemps Haussmann': ['프랭탕', 'Printemps (department store)'],
+  'Café de la Paix Paris': [null, 'Café de la Paix'],
+  "Bateaux Mouches Pont de l'Alma": [null, 'Bateaux Mouches'],
+  'Aéroport Paris-Charles de Gaulle': ['샤를 드 골 국제공항', 'Charles de Gaulle Airport'],
+  'Le Grenier à Pain Abbesses': [null, 'Montmartre'],
+  'Le Consulat Montmartre': [null, 'Montmartre'],
+};
+const P = (q, o) => Object.assign({q: (GEO[q] && GEO[q].q) || q, wiki: W[q] || null}, GEO[q] ? {lat: GEO[q].lat, lng: GEO[q].lng, addr: GEO[q].addr} : {}, o);
 const A = (t, u) => [t, u];
 
 const LINKS = {
@@ -194,7 +250,7 @@ pages.push({key:'d20', md:1220, tab:'12/20 일', city:'런던→파리', title:'
       move:'도보 15분 또는 Metro 8 Madeleine → Grands Boulevards',
       do:['에스카르고, 어니언 수프, 뵈프 부르기뇽, 콩피 드 카나르','테이블보에 주문 적어줌'], price:'1인 €20–30', wc:'있음'}),
   ],
-  todo:['유로스타 런던→파리 티켓 확인','Citadines 체크인 시간·키 수령 방법 확인 (늦으면 연락)','Navigo 주간권 살지 결정 (사진 준비)','베르사유 12/22 09:00 티켓 예매 됐는지 확인']
+  todo:['유로스타 런던→파리 티켓 확인','Citadines 체크인 시간·키 수령 방법 확인 (늦으면 연락)','Navigo 주간권 살지 결정 (사진 준비)','베르사유 가이드 투어 예약·미팅 장소 확인']
 });
 
 // ======================= DAY 12/21 =======================
@@ -231,13 +287,14 @@ pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (�
       move:'도보 5분 (지하도로 입장)', links:[A('공식/예매', LINKS.arc)], price:'약 €22'}),
     P('Citadines Opéra Paris', {id:'13', kind:'hotel', time:'21:45', name:'숙소 복귀', one:'<b>RER A</b> Charles de Gaulle-Étoile → Auber 한 정거장 (약 5분) + 도보 10분', lat:48.8713615, lng:2.3383027}),
   ],
-  todo:['개선문 야경 시간 예매 (선택, 현장 구매도 가능)','루브르 갈 거면 시간 예약','오늘 밤 내일 베르사유 티켓·기차 확인']
+  todo:['개선문 야경 시간 예매 (선택, 현장 구매도 가능)','루브르 갈 거면 시간 예약','오늘 밤 내일 베르사유 투어 미팅 시간·장소 확인']
 });
 
 // ======================= DAY 12/22 =======================
 pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 베르사유 하루 → 노트르담 → 생제르맹 저녁',
   sub:'화요일: 베르사유 열고(월요일 휴관) 루브르 닫는 날이라 베르사유에 딱 맞아요',
-  banners:[['red','<b>궁전은 시간 지정 예약 필수</b>. 09:00 첫 타임 추천. 공식 2026 달력엔 09:00–18:30 으로 나오지만 겨울 17:30 마감 정보도 있으니 예매 화면에서 확인. 정원은 겨울 무료(분수 쇼 없음).'],
+  banners:[['red','<b>한국어 가이드 투어로 갈 예정</b> → 아래 3번 카드에 후보 상품 정리. <b>입장권을 먼저 따로 사지 마세요.</b> 가이드 단체 입장 상품은 여행사가 입장권을 일괄 구매하고, 개인이 산 티켓으로는 참여가 안 되는 경우가 많아요 (예: 모나미프랑스 상품 안내). 상품 시간(오전/오후)이 정해지면 이 날 동선 순서를 그에 맞게 바꿔드릴게요.'],
+           ['','지금 동선은 오전 09:00 입장 기준이에요. 오후 투어를 고르면: 오전에 시내(노트르담·생제르맹) → 오후 베르사유 → 저녁 순서로 뒤집으면 돼요. 정원은 겨울 무료(분수 쇼 없음).'],
            ['blue','교통: 2026년부터 <b>metro-train-RER 티켓 €2.55 한 장</b>으로 베르사유까지 가요 (공항만 예외). Navigo 주간권도 포함.']],
   stops:[
     P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'07:45', name:'출발 (아침은 가는 길에)', one:'근처 빵집에서 크루아상', lat:48.8713615, lng:2.3383027}),
@@ -245,7 +302,16 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
       lat:48.8760701, lng:2.3263939, move:'도보 12분',
       do:['대안: RER C (Invalides 등) → Versailles Château Rive Gauche, 궁전까지 도보 10분 (더 가까움). 구글맵이 그날 빠른 쪽 알려줌']}),
     P('Château de Versailles', {id:'3', kind:'sight', time:'09:00–11:30', name:'베르사유 궁전', one:'거울의 방, 왕의 아파트, 왕비의 침실', move:'기차 35분 + 도보 18분',
-      do:['오디오 가이드 앱 미리 받기','큰 가방은 보관소 (기내용 크기 이상 반입 불가)'], links:[A('운영 정보', LINKS.versailles), A('티켓', LINKS.versaillesTix)], wc:'입구 쪽 있음'}),
+      do:['<b>한국어 가이드 후보</b> (마이리얼트립, 2026-12-12 확인한 가격·평점. 화요일 12/22 가능 여부와 만나는 시간은 각 상품에서 확인):',
+          '① <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3434603">[모나미프랑스] 전용차량 반일 <b>오후</b>투어 · 국가공인가이드 내부해설</a> — 50,000원, ★4.7 (후기 513), 5시간 40분, 차량이동, 최소 4명. 입장권은 여행사가 대행 구매(겨울 €25, 궁전·정원·트리아농). 후기 가장 많음',
+          '② <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3851280">[프라이빗] 베르사유 가이드 투어 (프랑스 공식 한인 해설) · 전용문 입장</a> — 60,000원, ★4.7 (50), 도보이동(현장 미팅). 우리 둘만 → 시간 조율 쉬움',
+          '③ <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3430545">[반일] VIP Gate 입장 · 궁전 내부 도슨트 (프랑스 공인가이드)</a> — 59,000원, ★4.5 (40)',
+          '④ <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3851830">공인 가이드와 함께 하는 베르사유 궁전 EXPRESS 투어</a> — 65,000원, ★4.7 (33), 만나는 시간 조율형',
+          '⑤ (저렴) <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/4848468">오픈런 가이드 · 입장 후 자유 일정 · 현장 미팅</a> — 15,000원, ★5.0 (3). 오전 첫 입장 + 짧은 설명 후 자유관람. 후기 적음',
+          '(가이드 없이) <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/6205953">코미꼬 유튜버 한국어 오디오가이드</a> — 36,000원, ★4.9 (28)',
+          '프랑스 법상 궁전 일부 방은 가이드 육성 해설이 안 돼서 헤드셋을 쓰는 경우가 많아요',
+          '큰 가방은 보관소 (기내용 크기 이상 반입 불가)'],
+      links:[A('마이리얼트립 베르사유 전체', 'https://www.myrealtrip.com/search?q=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0%20%EA%B0%80%EC%9D%B4%EB%93%9C'), A('네이버에서 찾기', 'https://search.naver.com/search.naver?query=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0+%ED%95%9C%EA%B5%AD%EC%96%B4+%EA%B0%80%EC%9D%B4%EB%93%9C+%ED%88%AC%EC%96%B4'), A('공식 운영 정보', LINKS.versailles)], wc:'입구 쪽 있음'}),
     P('Ore Ducasse au Château de Versailles', {id:'4', kind:'food', time:'11:45–12:45', name:'Ore – Ducasse (궁전 안 점심)', one:'알랭 뒤카스의 궁전 내 레스토랑. 사람 몰리기 전 이른 점심. 월요일 휴무',
       move:'궁전 안 Pavillon Dufour', price:'1인 €35–60', do:['예약 권장']}),
     P('Château de Versailles gardens', {id:'5', kind:'sight', time:'13:00–15:30', name:'정원 → 트리아농 · 왕비의 촌락', one:'정원 걸어서 or 꼬마기차. 트리아농은 12:00부터',
@@ -257,7 +323,7 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
       lat:48.8530, lng:2.3389, move:'생미셸 다리 건너 도보 12분', do:['생제르맹 데 프레 크리스마스 조명 산책 곁들이기','예약 권장'], price:'1인 €35–50'}),
     P('Citadines Opéra Paris', {id:'9', kind:'hotel', time:'21:00', name:'숙소 복귀', one:'Metro 4 Odéon → Strasbourg-Saint-Denis 환승 8/9 → Richelieu-Drouot, 또는 Uber 15분', lat:48.8713615, lng:2.3383027}),
   ],
-  todo:['베르사유 09:00 시간 지정 티켓 2장','Ore 점심 예약 (선택)','Le Procope 저녁 예약','노트르담 시간 예약 (방문 72시간 전 = 12/19부터 열림, 선택)']
+  todo:['베르사유 한국어 가이드 투어 고르고 예약 (입장권은 여행사 안내 따르기)','Ore 점심 예약 (선택)','Le Procope 저녁 예약','노트르담 시간 예약 (방문 72시간 전 = 12/19부터 열림, 선택)']
 });
 
 // ======================= DAY 12/23 =======================
@@ -367,7 +433,7 @@ pages.push({key:'prep', tab:'서류·준비', title:'서류 · 유로스타 · �
 <li>역·일부 화장실 유료 €0.5–2 → 동전 조금</li>
 </ul>`],
     ['예약해야 하는 것', `<ul>
-<li>베르사유 12/22 09:00 (필수)</li>
+<li>베르사유 12/22 한국어 가이드 투어 (필수, 입장권 따로 사지 말기)</li>
 <li>윈터 원더랜드 12/19 입장 시간대 (필수)</li>
 <li>런던아이 12/19 16:30 전후</li>
 <li>더 샤드 12/18 야경</li>
@@ -387,7 +453,7 @@ pages.push({key:'prep', tab:'서류·준비', title:'서류 · 유로스타 · �
   ],
   todos:[
     {key:'prep-docs', title:'서류', items:['여권 2개 (ETA 신청한 여권)','UK ETA 2명 승인 확인','미국 재입국 서류 <b>원본</b>','항공권·숙소 확인서 PDF 폰에 저장','여행자 보험']},
-    {key:'prep-book', title:'예약', items:['베르사유 12/22 09:00','윈터 원더랜드 12/19','런던아이 12/19','더 샤드 12/18','런던탑 12/18','가르니에 12/23','Le Procope 12/22 19:00','Breizh Café 12/23 12:30','12/24 06:30 공항 택시']},
+    {key:'prep-book', title:'예약', items:['베르사유 12/22 한국어 가이드 투어','윈터 원더랜드 12/19','런던아이 12/19','더 샤드 12/18','런던탑 12/18','가르니에 12/23','Le Procope 12/22 19:00','Breizh Café 12/23 12:30','12/24 06:30 공항 택시']},
     {key:'prep-apps', title:'앱 설치', items:['Citymapper','IDFM 또는 Bonjour RATP (+ Apple Wallet Navigo)','TfL Go','Uber · G7','Eurostar','화장실: ICI Toilettes (파리)','eSIM 설치·활성화']},
     {key:'prep-pack', title:'짐', items:['멀티 어댑터 (C/E + G)','보조배터리','접이식 우산','편한 방수 신발','동전 조금 (유료 화장실)','크로스백 (소매치기 대비 앞으로 매기)']},
   ]

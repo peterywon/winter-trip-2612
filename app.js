@@ -23,22 +23,36 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:19}).addTo(map);
 let layer = L.layerGroup().addTo(map), markers = {}, currentBounds = null;
 
-function icon(label, kind, alt, sel){
-  return L.divIcon({className:'', iconSize:[26,26], iconAnchor:[13,13],
-    html:'<div class="mk'+(alt?' alt':'')+(sel?' sel':'')+'" style="background:'+COLORS[kind||'sight']+'">'+esc(label)+'</div>'});
+// one pin per location; stops at the same spot (e.g. hotel at start and end) share a pin labelled "1·9"
+function icon(group, sel){
+  const s0 = group[0], label = group.map(s => s.id).join('·'), alt = group.every(s => s.alt);
+  const w = Math.max(26, 12 + label.length * 8);
+  return L.divIcon({className:'', iconSize:[w,26], iconAnchor:[w/2,13],
+    html:'<div class="mk'+(alt?' alt':'')+(sel?' sel':'')+'" style="width:'+w+'px;border-radius:13px;background:'+COLORS[s0.kind||'sight']+'">'+esc(label)+'</div>'});
 }
+let groups = [];
 
 function drawMap(day){
-  layer.clearLayers(); markers = {};
+  layer.clearLayers(); markers = {}; groups = [];
   const pts = [];
   const main = day.stops.filter(s => s.lat && !s.alt);
   if (main.length > 1) L.polyline(main.map(s => [s.lat, s.lng]), {color:'#9b2335', weight:3, opacity:.55, dashArray:'6 6'}).addTo(layer);
-  day.stops.forEach((s, i) => {
+  const byPos = {};
+  day.stops.forEach(s => {
     if (!s.lat) return;
-    const m = L.marker([s.lat, s.lng], {icon:icon(s.id, s.kind, s.alt)}).addTo(layer);
-    m.bindPopup('<b>'+esc(s.id)+'. '+esc(s.name)+'</b><br>'+esc(s.time||'')+'<br><a target="_blank" rel="noopener" href="'+gPlace(s)+'">구글맵</a> · <a target="_blank" rel="noopener" href="'+gDir(s)+'">길찾기</a>');
-    m.on('click', () => openStop(s.id, false));
-    markers[s.id] = m; pts.push([s.lat, s.lng]);
+    const k = (+s.lat).toFixed(4) + ',' + (+s.lng).toFixed(4);
+    if (!byPos[k]) { byPos[k] = []; groups.push(byPos[k]); }
+    byPos[k].push(s);
+  });
+  groups.forEach(g => {
+    const s0 = g[0];
+    const m = L.marker([s0.lat, s0.lng], {icon:icon(g), zIndexOffset: g.length > 1 ? 500 : 0}).addTo(layer);
+    const rows = g.map(s => '<div style="margin:3px 0"><a href="#" data-open="'+esc(s.id)+'"><b>'+esc(s.id)+'. '+esc(s.name)+'</b></a> <span style="color:#777">'+esc(s.time||'')+'</span></div>').join('');
+    m.bindPopup(rows + '<a target="_blank" rel="noopener" href="'+gPlace(s0)+'">구글맵</a> · <a target="_blank" rel="noopener" href="'+gDir(s0)+'">길찾기</a>');
+    m.on('click', () => openStop(g[0].id, false));
+    m.on('popupopen', e => e.popup.getElement().querySelectorAll('[data-open]').forEach(a => a.onclick = ev => { ev.preventDefault(); openStop(a.dataset.open, false); }));
+    g.forEach(s => markers[s.id] = {m, g});
+    pts.push([s0.lat, s0.lng]);
   });
   (day.extra||[]).forEach(s => {
     if (!s.lat) return;
@@ -82,6 +96,7 @@ function stopHTML(s, prev){
   h += '<div class="n">'+esc(s.name)+'</div>';
   if (s.one) h += '<div class="one">'+s.one+'</div>';
   h += '</div></div><div class="sb">';
+  h += '<div class="pv" data-pv="'+esc(s.id)+'"></div>';
   if (s.do && s.do.length) h += '<ul>'+s.do.map(x => '<li>'+x+'</li>').join('')+'</ul>';
   if (s.hours) h += '<div class="kv"><b>영업/운영</b> '+s.hours+'</div>';
   if (s.price) h += '<div class="kv"><b>가격</b> '+s.price+'</div>';
@@ -90,6 +105,7 @@ function stopHTML(s, prev){
   h += '<div class="btns">';
   if (s.lat || s.q) h += '<a class="g" target="_blank" rel="noopener" href="'+gPlace(s)+'">구글맵</a><a target="_blank" rel="noopener" href="'+gDir(s)+'">대중교통 길찾기</a><a target="_blank" rel="noopener" href="'+gDir(s,'walking')+'">도보</a>';
   if (s.lat) h += '<a target="_blank" rel="noopener" href="'+uber(s)+'">Uber</a>';
+  if (s.lat || s.q) h += '<a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(s.q || s.name)+'">사진 검색</a>';
   (s.links||[]).forEach(l => h += '<a target="_blank" rel="noopener" href="'+esc(l[1])+'">'+esc(l[0])+'</a>');
   h += '</div></div></div>';
   return h;
@@ -118,9 +134,48 @@ function openStop(id, fly){
   if (!was || !fly) el.classList.add('open');
   if (!fly) el.scrollIntoView({behavior:'smooth', block:'nearest'});
   const day = cur, s = day.stops && day.stops.find(x => x.id === id);
-  if (selId && markers[selId]) { const o = day.stops.find(x => x.id === selId); if (o) markers[selId].setIcon(icon(o.id, o.kind, o.alt)); }
-  if (s && markers[id]) { markers[id].setIcon(icon(s.id, s.kind, s.alt, true)); if (fly) map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 15), {duration:.6}); }
+  if (selId && markers[selId]) markers[selId].m.setIcon(icon(markers[selId].g));
+  if (s && markers[id]) { markers[id].m.setIcon(icon(markers[id].g, true)); if (fly) map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 15), {duration:.6}); }
   selId = id;
+  if (s && el.classList.contains('open')) loadPreview(s, el.querySelector('.pv'));
+}
+
+// ---------- preview: Wikipedia photo + short description, and an embedded Google map ----------
+const wikiCache = {};
+async function wikiFetch(lang, title){
+  const key = lang + ':' + title;
+  if (key in wikiCache) return wikiCache[key];
+  const u = 'https://' + lang + '.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|extracts|info&inprop=url&exintro=1&explaintext=1&exsentences=3&pithumbsize=640&titles=' + encodeURIComponent(title);
+  try {
+    const r = await fetch(u).then(x => x.json());
+    const pg = Object.values((r.query && r.query.pages) || {})[0];
+    wikiCache[key] = (pg && !('missing' in pg) && (pg.extract || pg.thumbnail)) ? {img: pg.thumbnail && pg.thumbnail.source, text: pg.extract, url: pg.fullurl, lang} : null;
+  } catch (e) { wikiCache[key] = null; }
+  return wikiCache[key];
+}
+async function loadPreview(s, box){
+  if (!box || box.dataset.done) return;
+  box.dataset.done = '1';
+  let html = '';
+  const embed = s.q || (s.lat + ',' + s.lng);
+  html += '<div class="pvmap"><button type="button" class="pvbtn">구글 지도 미리보기 열기</button></div>';
+  box.innerHTML = '<div class="pvload">사진·설명 불러오는 중…</div>' + html;
+  box.querySelector('.pvbtn').onclick = ev => {
+    const wrap = ev.target.parentElement;
+    wrap.innerHTML = '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent(embed) + '&z=16&hl=ko&output=embed"></iframe>';
+  };
+  let w = null;
+  if (s.wiki) {
+    if (s.wiki[0]) w = await wikiFetch('ko', s.wiki[0]);
+    if (!w && s.wiki[1]) w = await wikiFetch('en', s.wiki[1]);
+    if (w && !w.text && s.wiki[1] && w.lang === 'ko') { const e = await wikiFetch('en', s.wiki[1]); if (e) w = e; }
+  }
+  const ld = box.querySelector('.pvload'); if (!ld) return;
+  if (w) {
+    ld.outerHTML = '<div class="pvwiki">' + (w.img ? '<img src="' + esc(w.img) + '" alt="" loading="lazy">' : '') +
+      (w.text ? '<p>' + esc(w.text) + '</p>' : '') +
+      '<a class="src" target="_blank" rel="noopener" href="' + esc(w.url) + '">위키백과' + (w.lang === 'en' ? ' (영문)' : '') + '에서 더 보기</a></div>';
+  } else { ld.remove(); const b = box.querySelector('.pvbtn'); if (b) b.click(); }  // no article: show the Google map card instead
 }
 
 function renderInfo(page){
