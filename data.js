@@ -117,7 +117,7 @@ pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
 <tr><th>날짜</th><th>숙소</th><th>고정 일정</th><th>핵심 동선</th></tr>
 <tr><td>12/17 (목)</td><td>Pullman Montparnasse</td><td>학회 세션 09:00–10:30 · CDG 10:00 도착</td><td>몽파르나스 점심 → Mille &amp; Un → 봉마르셰 → Gosselin → Rue Cler → 에펠탑 노을 → 비르아켐 다리 → 트로카데로 반짝임</td></tr>
 <tr><td>12/18 (금)</td><td>Leman Locke Aldgate (런던)*</td><td>유로스타 파리북역 09:12 → 런던 10:30</td><td>런던탑 → 타워브리지 → 버러마켓 → 런던브리지 크리스마스 → 더 샤드 야경 → Flat Iron 저녁</td></tr>
-<tr><td>12/19 (토)</td><td>Leman Locke Aldgate*</td><td>—</td><td>노팅힐(토요일 포토벨로 마켓) → 본드 스트리트 → 포트넘 앤 메이슨 → 리젠트 → 소호 → 코벤트가든 → 빅벤 노을 → 런던아이 → 윈터 원더랜드</td></tr>
+<tr><td>12/19 (토)</td><td>Leman Locke Aldgate*</td><td>—</td><td>노팅힐 → Cheeky Scone → Anna + Nina · 메릴본 점심 → 뉴 본드 스트리트 → 포트넘 → 리젠트 · 리버티 → 소호 · Bertaux → 코벤트 가든 저녁 → 빅벤 · 런던아이 야경</td></tr>
 <tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → Zara Home → 방돔·리츠 → 샤넬 두 곳 → Bouillon République</td></tr>
 <tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Leonie 아침 → 몽마르트(오전) → Le Consulat → 바게트 → Momus 커피 → Café Marly → 오텔 드 라 마린 → 알렉상드르 3세 다리 노을 → Dior → 샹젤리제 저녁 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
 <tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>베르사유 하루 (궁전 09:00 입장) → 노트르담 → La Maison d'Isabelle 크루아상 → Les Antiquaires 저녁</td></tr>
@@ -209,39 +209,45 @@ pages.push({key:'d18', md:1218, tab:'12/18 금', city:'런던', title:'12/18 (�
 });
 
 // ======================= DAY 12/19 =======================
-pages.push({key:'d19', md:1219, tab:'12/19 토', city:'런던', title:'12/19 (토) 노팅힐 → 웨스트엔드 → 웨스트민스터 → 윈터 원더랜드',
-  sub:'토요일 = 포토벨로 마켓 가장 큰 날 · 런던 해 지는 시각 15:52',
-  banners:[['','하루가 길어요. 조명은 해진 뒤가 예쁘니, 쇼핑 거리는 낮에 훑고 리젠트 스트리트 천사 조명은 저녁 이동 중에 다시 지나가도 돼요.']],
+pages.push({key:'d19', md:1219, tab:'12/19 토', city:'런던', title:'12/19 (토) 노팅힐 → 메릴본 → 본드 스트리트 → 소호 → 코벤트 가든 → 빅벤 · 런던아이 야경',
+  sub:'12/19 아침에 다시 짠 동선 · 런던 해 지는 시각 15:52 · 쉬는 시간 2번 (☕ 표시)',
+  banners:[['','<b>큰 동선</b> 노팅힐(09:30) → Anna + Nina(메릴본) → 뉴 본드 스트리트 → 포트넘 · 리젠트 · 리버티 · 소호 · Stüssy → 코벤트 가든 → 빅벤 → 강 건너 런던아이 야경. <b>스콘은 두 번</b>: 아침 Cheeky Scone(노팅힐), 오후 Maison Bertaux(소호).'],
+           ['blue','<b>날씨</b> 하루 종일 약한 비가 오락가락하고 저녁(19시 이후)에 조금 더 와요. 우산 챙기기. 오후 일정은 거의 다 실내·아케이드라 괜찮아요. 윈터 원더랜드는 비 때문에 선택으로 내렸어요.']],
   stops:[
-    P('Leman Locke Aldgate', {id:'1', kind:'hotel', time:'08:30', name:'숙소 출발', one:'Aldgate → <b>Circle 선</b> 직행 Notting Hill Gate (약 30분)'}),
-    P('Portobello Road Market', {id:'2', kind:'sight', time:'09:10–10:15', name:'포토벨로 로드 마켓', one:'파스텔톤 집 + 토요일 골동품 시장', move:'Tube Circle 선 약 30분',
-      do:['오전 일찍이 덜 붐빔','소매치기 주의']}),
-    P('The Notting Hill Bookshop', {id:'3', kind:'shop', time:'10:15–10:45', name:'노팅힐 서점', one:'영화 노팅힐의 그 서점 (Blenheim Crescent)', move:'도보 5분'}),
-    P('Cartier New Bond Street', {id:'4', kind:'shop', time:'11:15–11:45', name:'뉴 본드 스트리트 · 까르띠에', one:'까르띠에 매장 외관 리본 장식이 크리스마스 명소',
-      move:'Tube <b>Central 선</b> Notting Hill Gate → Bond Street 약 10분'}),
-    P('Fortnum & Mason', {id:'5', kind:'shop', time:'11:55–12:35', name:'Fortnum &amp; Mason (포트넘 앤 메이슨)', one:'선아 리스트. 1707년 피카딜리 식료품 백화점. 크리스마스 쇼윈도 + 홍차·비스킷·잼 선물. 토 09:00–22:00 (구글맵)',
-      move:'Old Bond St 따라 내려가 도보 8분', do:['청록색 틴 홍차, 크리스마스 햄퍼 구경','건너편 로열 아케이드 안 Charbonnel et Walker(왕실 초콜릿)도 2분'], wc:'있음'}),
-    P('Regent Street London', {id:'6', kind:'sight', time:'12:45–13:10', name:'리젠트 스트리트 (+ 리버티 백화점)', one:'천사 조명 거리. 피카딜리 서커스에서 북쪽으로. Liberty 백화점(튜더 양식) 크리스마스 숍', move:'도보 8분 (피카딜리 서커스 경유)'}),
-    P('Oxford Circus', {id:'6b', kind:'shop', time:'선택', name:'옥스퍼드 스트리트', one:'시간 남으면. 리버티에서 2분', alt:true}),
-    P('Stüssy London Soho', {id:'7', kind:'shop', time:'13:15–13:35', name:'Stüssy 소호', one:'시트 리스트', move:'도보 8분'}),
-    P('Maison Bertaux', {id:'8', kind:'dessert', time:'13:40–14:05', name:'Maison Bertaux (스콘)', one:'1871년 소호 파티세리. "스콘 맛집" 후보. 작고 붐빔', move:'도보 3분',
-      do:['스콘 + 클로티드 크림','점심 겸 간단히 먹고 저녁을 윈터 원더랜드에서']}),
-    P('Bancone Covent Garden', {id:'9', kind:'food', time:'14:10–15:00', name:'Bancone (생면 파스타 점심)', one:'저장목록에 있던 곳. 어제 저녁을 Flat Iron 스테이크로 바꿔서 파스타는 오늘 한 번', move:'도보 10분',
-      do:['실크 손수건 파스타(버터·꿀)','예약 권장']}),
-    P('Covent Garden Market', {id:'10', kind:'sight', time:'15:00–15:30', name:'코벤트 가든', one:'대형 트리, 마켓 홀 장식', move:'도보 3분', wc:'마켓 지하 유료/무료 화장실'}),
-    P('Big Ben', {id:'11', kind:'sight', time:'15:45–16:15', name:'빅벤 · 국회의사당 (노을)', one:'Whitehall 따라 걸어 내려가면 트라팔가 광장 → 빅벤. 15:52 노을',
-      move:'도보 15분 (트라팔가 광장 경유)', do:['웨스트민스터 브리지 위에서 빅벤 샷','웨스트민스터 사원 내부는 토요일 오후 일찍 닫음 → 외관만']}),
-    P('Westminster Abbey', {id:'11b', kind:'sight', time:'외관만', name:'웨스트민스터 사원', one:'토요일 관람 시간 짧음 (공식 확인)', alt:true, links:[A('운영시간', LINKS.abbey)]}),
-    P('London Eye', {id:'12', kind:'sight', time:'16:30–17:15', name:'런던아이 (야경)', one:'시간대 예약 필수. 한 바퀴 30분', move:'다리 건너 도보 5분',
-      links:[A('예약', LINKS.eye)], price:'약 £30–45, 날짜별 상이'}),
-    P('Hyde Park Winter Wonderland', {id:'13', kind:'sight', time:'17:45–21:00', name:'하이드파크 윈터 원더랜드 (저녁 식사 포함)', one:'2026.11.19–2027.1.3, 11:00–22:00. <b>모든 입장객 티켓 필수</b> (오프피크는 무료지만 예약 필요)',
-      move:'Tube Jubilee Westminster → Green Park, 환승 Piccadilly → Hyde Park Corner (약 15분)',
-      do:['토요일 저녁이라 붐빔, 입장 시간대 미리 예약','푸드 스톨에서 저녁 (소시지, 츄로스, 뱅쇼)','놀이기구·아이스링크는 따로 유료'], links:[A('티켓 안내', LINKS.ww)]}),
-    P('Leman Locke Aldgate', {id:'14', kind:'hotel', time:'21:15', name:'숙소 복귀', one:'Piccadilly → Holborn 환승 Central → Liverpool Street, 또는 Uber 30–40분 (토요일 밤 요금 상승)',
-      move:'Tube 약 35분'}),
-    P('Anna + Nina London', {id:'x1', kind:'shop', time:'선택', name:'Anna + Nina', one:'시트 크리스마스 스팟 리스트. 동선 근처면 들르기', alt:true}),
+    P('Leman Locke Aldgate', {id:'1', kind:'hotel', time:'08:55', name:'숙소 출발', one:'Aldgate 역(도보 7분) → <b>Circle 선</b> 직행 Notting Hill Gate (약 30분)'}),
+    P('Portobello Road Market', {id:'2', kind:'sight', time:'09:30–10:15', name:'포토벨로 로드 마켓', one:'토요일이 가장 큰 날. 파스텔톤 집 + 골동품 시장', move:'Tube Circle 선 약 30분',
+      do:['Westbourne Grove 아래쪽 골동품 구간 → 과일·빵 노점','소매치기 주의']}),
+    P('The Notting Hill Bookshop', {id:'3', kind:'shop', time:'10:15–10:35', name:'노팅힐 서점', one:'영화 노팅힐의 그 서점 (Blenheim Crescent)', move:'도보 5분'}),
+    P('Cheeky Scone Notting Hill', {id:'4', kind:'dessert', time:'10:45–11:20', name:'☕ Cheeky Scone (스콘 · 휴식 1)', one:'노팅힐 스콘 전문점. 매일 굽는 스콘 + 클로티드 크림·잼 "크림 티". 토 08:30–17:30 (구글맵)',
+      move:'Pembridge Rd 따라 도보 10분 (Notting Hill Gate 역 바로 옆)', do:['크림 티(스콘 2 + 차)로 아침 겸 휴식','다 먹고 바로 옆 역에서 Central 선'], price:'1인 약 £8–12'}),
+    P('Anna + Nina London', {id:'5', kind:'shop', time:'11:45–12:15', name:'Anna + Nina (Chiltern St)', one:'암스테르담 주얼리·리빙 소품 숍. 토 10:30–18:00 (구글맵)',
+      move:'<b>Central 선</b> Notting Hill Gate → Bond Street (4정거장 약 10분) + 북쪽 도보 12분, 또는 Baker Street 쪽에서 도보 5분'}),
+    P('Daunt Books Marylebone', {id:'6', kind:'shop', time:'12:15–12:45', name:'메릴본 하이 스트리트 · Daunt Books', one:'초록 창틀의 에드워드 시대 서점 (긴 천창 서가). 주변 메릴본 골목 구경. 토 09:00–19:30',
+      move:'도보 5분', do:['Daunt 에코백이 기념품으로 인기','Chiltern St · Marylebone High St 부티크 구경']}),
+    P('Fischers Marylebone', {id:'7', kind:'food', time:'12:45–13:50', name:'Fischer\'s (점심)', one:'메릴본 하이 스트리트의 빈(Vienna)식 카페 레스토랑. 토 09:00–22:00 (구글맵)',
+      move:'도보 2분', do:['비너 슈니첼, 굴라시','디저트로 애플 슈트루델'], price:'1인 £30–45', wc:'있음'}),
+    P('Cartier New Bond Street', {id:'8', kind:'shop', time:'14:10–14:50', name:'뉴 본드 스트리트 (까르띠에 리본)', one:'명품 거리. 까르띠에 외관 리본 장식이 크리스마스 명소',
+      move:'Marylebone Lane → St Christopher\'s Place → Bond St 따라 남쪽 도보 15분'}),
+    P('Fortnum & Mason', {id:'9', kind:'shop', time:'14:55–15:35', name:'Fortnum &amp; Mason', one:'선아 리스트. 1707년 피카딜리 식료품 백화점. 크리스마스 쇼윈도 + 홍차·비스킷·잼 선물. 토 09:00–22:00',
+      move:'Old Bond St 따라 도보 8분', do:['청록색 틴 홍차, 크리스마스 햄퍼 구경','건너편 로열 아케이드 안 Charbonnel et Walker(왕실 초콜릿)'], wc:'있음'}),
+    P('Regent Street London', {id:'10', kind:'sight', time:'15:40–16:15', name:'리젠트 스트리트 천사 조명 + 리버티', one:'해 지는 15:52 무렵 조명이 켜져요. 피카딜리 서커스에서 북쪽으로 → Liberty 백화점(튜더 양식) 크리스마스 숍',
+      move:'피카딜리 서커스 경유 도보 8분'}),
+    P('Stüssy London Soho', {id:'11', kind:'shop', time:'16:25–16:45', name:'카나비 스트리트 → Stüssy 소호', one:'리버티 뒤 카나비 스트리트 조명 지나서', move:'도보 8분'}),
+    P('Maison Bertaux', {id:'12', kind:'dessert', time:'16:50–17:25', name:'☕ Maison Bertaux (스콘 · 휴식 2)', one:'1871년 소호 파티세리. 2층 티룸에서 쉬어가기. 토 09:30–<b>18:00</b> (구글맵)',
+      move:'도보 5분', do:['스콘 + 클로티드 크림, 또는 에클레어','배부르면 차만']}),
+    P('Covent Garden Market', {id:'13', kind:'sight', time:'17:40–18:40', name:'코벤트 가든', one:'대형 트리, 마켓 홀 장식, 거리 공연', move:'소호 → Seven Dials 경유 도보 12분', wc:'마켓 지하 화장실'}),
+    P('Bancone Covent Garden', {id:'14', kind:'food', time:'18:45–19:55', name:'Bancone (저녁)', one:'저장목록에 있던 생면 파스타집. 토 11:30–22:30 (구글맵)', move:'도보 7분',
+      do:['실크 손수건 파스타(버터·꿀)','토요일 저녁이라 <b>예약 필수</b>']}),
+    P('Big Ben', {id:'15', kind:'sight', time:'20:10–20:30', name:'빅벤 · 국회의사당 (야경)', one:'트라팔가 광장 트리 → Whitehall 따라 걸어 내려가기',
+      move:'트라팔가 광장 경유 도보 15분'}),
+    P('Westminster Bridge', {id:'16', kind:'sight', time:'20:30–20:50', name:'웨스트민스터 브리지에서 런던아이 야경', one:'타지 않고 멀리서 보기. 다리 위에서 빅벤 + 런던아이를 한 컷에',
+      move:'도보 3분', do:['강 건너 남쪽 끝에서 돌아보면 국회의사당 전경']}),
+    P('Leman Locke Aldgate', {id:'17', kind:'hotel', time:'21:20', name:'숙소 복귀', one:'<b>District 선</b> Westminster → Aldgate East 환승 없음 (약 20분) + 도보 5분',
+      move:'Tube 약 25분'}),
+    P('London Eye', {id:'x1', kind:'sight', time:'선택', name:'런던아이 (타기)', one:'예약해둔 게 있으면 20:30 전후로. 아니면 멀리서만', alt:true, links:[A('예약', LINKS.eye)]}),
+    P('Hyde Park Winter Wonderland', {id:'x2', kind:'sight', time:'선택', name:'윈터 원더랜드', one:'비 때문에 선택으로 내림. 가려면 저녁 대신 18:00–21:00 (티켓 필수, 22:00 마감)', alt:true, links:[A('티켓 안내', LINKS.ww)]}),
   ],
-  todo:['런던아이 시간대 예약 (16:30 전후)','윈터 원더랜드 입장 시간대 예약','Bancone 갈 거면 예약','Abbey 내부를 꼭 보고 싶으면 오전으로 옮기기 (그럼 노팅힐을 줄여야 함)']
+  todo:['Bancone 18:45 예약','우산','Cheeky Scone은 앉을 자리 적을 수 있음 → 줄 길면 테이크아웃 후 Bertaux에서 한 번 더']
 });
 
 // ======================= DAY 12/20 =======================

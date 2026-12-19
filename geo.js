@@ -92,5 +92,9 @@ return {
 'The Monocle Café & Shop Paris': g(48.8662688,2.3452855,'The Monocle Café & Shop, 16 Rue Bachaumont, 75002 Paris','16 Rue Bachaumont, 75002'),
 'Cuvée Noire Petits Carreaux': g(48.8677525,2.3471849,"Cuvée Noire - Petits Carreaux, 78 Rue d'Aboukir, 75002 Paris","78 Rue d'Aboukir, 75002"),
 'Bouillon République': g(48.8661074,2.3646338,'Bouillon République, 39 Bd du Temple, 75003 Paris','39 Bd du Temple, 75003'),
+'Cheeky Scone Notting Hill': g(51.5105608,-0.1975736,'Cheeky Scone, 43 Pembridge Rd, London W11 3HG','43 Pembridge Rd, W11 3HG'),
+'Fischers Marylebone': g(51.5216222,-0.1516157,'Fischer\'s, 50 Marylebone High St, London W1U 5HN','50 Marylebone High St, W1U 5HN'),
+'Daunt Books Marylebone': g(51.5204015,-0.1519917,'Daunt Books Marylebone, 83 Marylebone High St, London','83 Marylebone High St'),
+'Westminster Bridge': g(51.50085,-0.12185,'Westminster Bridge, London'),
 };
 })();
