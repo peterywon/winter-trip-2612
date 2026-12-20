@@ -56,6 +56,7 @@ const W = {
   'Aéroport Paris-Charles de Gaulle': ['샤를 드 골 국제공항', 'Charles de Gaulle Airport'],
   'Le Grenier à Pain Abbesses': [null, 'Montmartre'],
   'Le Consulat Montmartre': [null, 'Montmartre'],
+  'Le Poulbot': [null, 'Montmartre'],
   'Pont de Bir-Hakeim': ['비르아켐 다리', 'Pont de Bir-Hakeim'],
   'Hôtel de la Marine': [null, 'Hôtel de la Marine'],
   'Fortnum & Mason': ['포트넘 앤드 메이슨', 'Fortnum & Mason'],
@@ -119,7 +120,7 @@ pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
 <tr><td>12/18 (금)</td><td>Leman Locke Aldgate (런던)*</td><td>유로스타 파리북역 09:12 → 런던 10:30</td><td>런던탑 → 타워브리지 → 버러마켓 → 런던브리지 크리스마스 → 더 샤드 야경 → Flat Iron 저녁</td></tr>
 <tr><td>12/19 (토)</td><td>Leman Locke Aldgate*</td><td>—</td><td>노팅힐 → Cheeky Scone → Anna + Nina · 메릴본 점심 → 뉴 본드 스트리트 → 포트넘 → 리젠트 · 리버티 → 소호 · Bertaux → 코벤트 가든 저녁 → 빅벤 · 런던아이 야경</td></tr>
 <tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → Zara Home → 방돔·리츠 → 샤넬 두 곳 → Bouillon République</td></tr>
-<tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Leonie 아침 → 몽마르트(오전) → Le Consulat → 바게트 → Momus 커피 → Café Marly → 오텔 드 라 마린 → 알렉상드르 3세 다리 노을 → Dior → 샹젤리제 저녁 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
+<tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Leonie 아침 → 몽마르트(오전) → Le Poulbot → 바게트 → Momus 커피 → Café Marly → 오텔 드 라 마린 → 알렉상드르 3세 다리 노을 → Dior → 샹젤리제 저녁 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
 <tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>베르사유 하루 (궁전 09:00 입장) → 노트르담 → La Maison d'Isabelle 크루아상 → Les Antiquaires 저녁</td></tr>
 <tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Cuvée Noire 커피 → Tapisserie → 보주광장 → Brigat → Merci → Utopie → Crêperie Gigi → 가르니에 내부 → 프랭탕 루프탑 → 몽토르게유(Stohrer · Monocle) → Brasserie Dubillot</td></tr>
 <tr><td>12/24 (목)</td><td>—</td><td>CDG 10:10 출발</td><td>06:30 호텔 출발 (택시 정액 €56)</td></tr>
@@ -296,8 +297,9 @@ pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (�
       move:'도보 5분 + 푸니쿨라(지하철 티켓) 또는 계단',
       do:['입구 앞 실팔찌 강매 무시하고 지나가기']}),
     P('Place du Tertre', {id:'3', kind:'sight', time:'10:05–11:15', name:'테르트르 광장 · 몽마르트 골목', one:'화가 광장 → Rue de l\'Abreuvoir → La Maison Rose 사진 → 사랑해 벽(Abbesses)', move:'도보 3분'}),
-    P('Le Consulat Montmartre', {id:'4', kind:'food', time:'11:45–12:50', name:'Le Consulat (점심)', one:'몽마르트 모퉁이 비스트로. 12:00 오픈', move:'도보 3분',
-      do:['크로크무슈, 어니언 수프, 오늘의 메뉴','관광지 가격이라 맛보다 분위기'], hours:'매일 12:00–22:00 (구글맵)'}),
+    P('Le Poulbot', {id:'4', kind:'food', time:'11:45–12:50', name:'Le Poulbot (점심)', one:'테르트르 광장 바로 옆 골목(3 Rue Poulbot)의 작은 프렌치 비스트로. 구글 4.7 (리뷰 8,800+), 12:00 오픈',
+      move:'도보 2분', do:['인기 많고 좁음 → 예약 권장, 못 하면 12:00 오픈 맞춰 도착','프렌치 클래식 메뉴 (그날 메뉴판 확인)'], hours:'매일 12:00–22:00 (구글맵)'}),
+    P('Le Consulat Montmartre', {id:'4b', kind:'food', time:'대안', name:'Le Consulat', one:'이전 계획. Le Poulbot 자리 없으면 도보 2분 거리 대안. 매일 12:00–22:00', alt:true}),
     P('Le Grenier à Pain Abbesses', {id:'5', kind:'dessert', time:'12:55–13:05', name:'Le Grenier à Pain (바게트 트라디시옹)', one:'"바게트는 트라디시옹" 미션. 파리 바게트 대회 수상 경력. <b>화요일 휴무</b>',
       move:'도보 8분', do:['Baguette Tradition 하나 사서 뜯으며 걷기'], hours:'수–월 07:00–19:30, 화 휴무 (구글맵)'}),
     P('Momus', {id:'6', kind:'dessert', time:'13:15–13:40', name:'Momus (에스프레소 바)', one:'선아 리스트. 마르티르 거리 작은 커피바. 월 10:00–19:00, <b>화요일 휴무</b> (구글맵)',
@@ -325,7 +327,7 @@ pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (�
       lat:48.8817557, lng:2.3162767, addr:'6 Rue de Lévis, 75017'}),
     P('Citadines Opéra Paris', {id:'15', kind:'hotel', time:'22:45', name:'숙소 복귀', one:'Rue de la Paix 방향 도보 약 18분, 또는 Metro 7 Pyramides → Opéra 한 정거장 + 도보 7분, 또는 Uber', lat:48.8713615, lng:2.3383027}),
   ],
-  todo:['개선문 야경 시간 예매 (선택, 현장 구매도 가능)','오텔 드 라 마린 15:00 전후 예약 (루브르로 바꾸면 루브르 예약)','오늘 밤 내일 베르사유 투어 미팅 시간·장소 확인']
+  todo:['Le Poulbot 12:00 점심 예약 (2명)','개선문 야경 시간 예매 (선택, 현장 구매도 가능)','오텔 드 라 마린 15:00 전후 예약 (루브르로 바꾸면 루브르 예약)','오늘 밤 내일 베르사유 투어 미팅 시간·장소 확인']
 });
 
 // ======================= DAY 12/22 =======================

@@ -44,6 +44,7 @@ return {
 'Maison Marques Paris': g(48.881756,2.316277,'Maison Marques, 6 Rue de Lévis, 75017 Paris','6 Rue de Lévis, 75017'),
 'Basilique du Sacré-Cœur de Montmartre': g(48.886705,2.343104,'Sacré-Cœur, Paris'),
 'Place du Tertre': g(48.886573,2.340828,'Place du Tertre, Paris'),
+'Le Poulbot': g(48.8869276,2.3399692,'Le Poulbot, 3 Rue Poulbot, 75018 Paris','3 Rue Poulbot, 75018'),
 'Le Consulat Montmartre': g(48.887061,2.339815,'Le Consulat, 18 Rue Norvins, 75018 Paris','18 Rue Norvins, 75018'),
 'Le Grenier à Pain Abbesses': g(48.885322,2.336739,'Le Grenier à Pain Abbesses, 38 Rue des Abbesses, 75018 Paris','38 Rue des Abbesses, 75018'),
 'Marché de Noël Tuileries Paris': g(48.863848,2.330831,'Marché de Noël des Tuileries, Paris'),
