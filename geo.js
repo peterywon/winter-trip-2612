@@ -86,6 +86,7 @@ return {
 'Chanel Faubourg Saint-Honoré': g(48.868801,2.3212916,'Chanel, 21 Rue du Faubourg Saint-Honoré, 75008 Paris','21 Rue du Faubourg Saint-Honoré, 75008'),
 'Boulangerie Utopie': g(48.8653767,2.3687572,'Boulangerie Utopie, 20 Rue Jean-Pierre Timbaud, 75011 Paris','20 Rue Jean-Pierre Timbaud, 75011'),
 'Crêperie Gigi': g(48.8647647,2.3634031,'Crêperie Gigi, 4 Rue de la Corderie, 75003 Paris','4 Rue de la Corderie, 75003'),
+'XiaoLongKan': g(48.8703947,2.3416794,'XiaoLongKan, 8 Rue Saint-Marc, 75002 Paris','8 Rue Saint-Marc, 75002'),
 'Brasserie Dubillot': g(48.8680791,2.3519853,'Brasserie Dubillot, 222 Rue St Denis, 75002 Paris','222 Rue St Denis, 75002'),
 'Stohrer': g(48.8652644,2.3468149,'Stohrer, 51 Rue Montorgueil, 75002 Paris','51 Rue Montorgueil, 75002'),
 'Momus': g(48.8792719,2.3403284,'Momus, 44 Rue des Martyrs, 75009 Paris','44 Rue des Martyrs, 75009'),
