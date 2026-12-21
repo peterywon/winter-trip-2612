@@ -1,0 +1,43 @@
+:root{--bg:#f7f4ee;--card:#fff;--ink:#1c2233;--mute:#646b7a;--line:#e3ddd1;--navy:#14213d;--gold:#a8791f}
+@media (prefers-color-scheme:dark){:root{--bg:#10141f;--card:#1a2030;--ink:#eef0f5;--mute:#a4abbb;--line:#2c3448;--gold:#dcb463}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;padding-bottom:210px}
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px}
+.back{color:#c9d2e6;text-decoration:none;font-size:14px;display:inline-block;padding:6px 0}
+h1{font-size:25px;margin:4px 0 2px}
+#meta{margin:0 0 12px;color:#c9d2e6;font-size:14px}
+#offline{border:1px solid #5a6a8d;background:transparent;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;min-height:44px}
+#offline.ok{background:#1f6b46;border-color:#1f6b46}
+#offline.bad{background:#8a2f2f;border-color:#8a2f2f}
+main{max-width:720px;margin:0 auto;padding:14px}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.tips summary{cursor:pointer;font-weight:600;min-height:28px}
+#list{list-style:none;margin:12px 0 0;padding:0}
+.clip{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.clip.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.clip.done .t{color:var(--mute)}
+.clip img{display:block;width:100%;height:170px;object-fit:cover}
+.cr{font-size:11px;color:var(--mute);padding:4px 14px 0;word-break:break-word}
+.h{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.b{flex:0 0 46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.clip.on .b{background:var(--gold)}
+.t{font-weight:700;font-size:17px;line-height:1.35;display:block}
+.s{font-size:13px;color:var(--mute)}
+.w{padding:0 14px 6px;font-size:14.5px}
+.w b{color:var(--gold)}
+.clip details{border-top:1px solid var(--line);padding:9px 14px}
+.clip summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:26px}
+.clip details p{margin:8px 0}
+.src{font-size:12px;color:var(--mute);word-break:break-all}
+.src a{color:inherit}
+#player{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:8px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:720px;margin:0 auto}
+#seek{display:block;width:100%;max-width:720px;margin:4px auto;accent-color:#dcb463;height:28px}
+.now{min-width:0}
+.now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.now span{font-size:12.5px;color:#c9d2e6;font-variant-numeric:tabular-nums}
+#player button{background:transparent;color:#fff;border:0;font:inherit;font-size:14px;min-width:52px;min-height:46px;border-radius:10px}
+#player #speed{border:1px solid #5a6a8d}
+#player #play{background:#dcb463;color:#14213d;border-radius:50%;width:58px;height:58px;font-size:20px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #dcb463;outline-offset:2px}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="베르사유 가이드">
+<title>베르사유 궁전 오디오 가이드</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../#d22" aria-label="일정으로 돌아가기">‹ 일정</a>
+  <h1>베르사유 궁전</h1>
+  <p id="meta"></p>
+  <button id="offline" type="button" aria-live="polite">오프라인 저장 준비 중</button>
+</header>
+<main>
+  <details class="tips"><summary>쓰는 법과 참고</summary><div id="tips"></div></details>
+  <ol id="list"></ol>
+</main>
+<div id="player" hidden>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+  <div class="row">
+    <div class="now"><b id="ptitle"></b><span id="ptime">0:00</span></div>
+    <button id="speed" type="button" aria-label="재생 속도">1x</button>
+  </div>
+  <div class="row ctl">
+    <button id="prev" type="button" aria-label="이전 방">이전</button>
+    <button id="rew" type="button" aria-label="10초 뒤로">−10초</button>
+    <button id="play" type="button" aria-label="재생">▶</button>
+    <button id="fwd" type="button" aria-label="10초 앞으로">+10초</button>
+    <button id="next" type="button" aria-label="다음 방">다음</button>
+  </div>
+</div>
+<audio id="au" preload="none"></audio>
+<script src="guide-data.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

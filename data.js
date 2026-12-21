@@ -331,10 +331,10 @@ pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (�
 });
 
 // ======================= DAY 12/22 =======================
-pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 마레 오전 → 베르사유 정원 → 궁전(14:30 입장) → 17시대 귀가',
+pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 마레 오전 → 베르사유 정원 → 궁전(14:30 입장) → 18시대 귀가',
   sub:'화요일: 베르사유 열고(월요일 휴관) 루브르 닫는 날이라 베르사유에 딱 맞아요',
-  banners:[['red','<b>한국어 가이드 투어로 갈 예정</b> → 아래 7번 카드에 후보 상품 정리. <b>입장권을 먼저 따로 사지 마세요.</b> 가이드 단체 입장 상품은 여행사가 입장권을 일괄 구매하고, 개인이 산 티켓으로는 참여가 안 되는 경우가 많아요 (예: 모나미프랑스 상품 안내). 상품 시간(오전/오후)이 정해지면 이 날 동선 순서를 그에 맞게 바꿔드릴게요.'],
-           ['','<b>12/21 변경</b>: 베르사유 궁전은 <b>14:30 입장</b>. 오전은 수요일 일정이던 마레(Brigat · 보주 광장 · Merci)를 가져왔고, 정원을 먼저 본 뒤 궁전(오디오가이드, 메인만 약 2시간)을 보고 5~6시에 돌아와 끝내요. 점심은 Brigat 빵으로 아점 후 스킵. 노트르담·La Maison de Isabelle은 수요일 대안으로 옮겼어요.'],
+  banners:[['blue','🎧 <a href="versailles/"><b>베르사유 궁전 오디오 가이드 열기</b></a> (16개, 21분). <b>숙소 와이파이에서 한 번 열어</b> 초록색 "저장 완료"가 뜨면 궁전에서 데이터 없이 들을 수 있어요.'],
+           ['','<b>12/21 변경</b>: 베르사유 궁전은 <b>14:30 입장</b>. 오전은 수요일 일정이던 마레(Brigat · 보주 광장 · Merci)를 가져왔고, 정원을 먼저 본 뒤 궁전(오디오가이드, 메인만 약 2시간)을 보고 18:15쯤 숙소로 돌아와요. 점심은 Brigat 빵으로 아점 후 스킵. 노트르담·La Maison de Isabelle은 수요일 대안으로 옮겼어요.'],
            ['blue','교통: 2026년부터 <b>metro-train-RER 티켓 €2.55 한 장</b>으로 베르사유까지 가요 (공항만 예외). Navigo 주간권도 포함.']],
   stops:[
     P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'09:15', name:'출발', one:'Metro 8 Richelieu-Drouot → Chemin Vert (환승 없이 약 20분). 아침은 Brigat 빵으로', lat:48.8713615, lng:2.3383027, move:'Metro 8로 20분'}),
@@ -356,7 +356,7 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
           '(가이드 없이) <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/6205953">코미꼬 유튜버 한국어 오디오가이드</a> — 36,000원, ★4.9 (28)',
           '프랑스 법상 궁전 일부 방은 가이드 육성 해설이 안 돼서 헤드셋을 쓰는 경우가 많아요',
           '<b>14:30 입장 예약 (14:30~15:00 입장창)</b>: 14:10에 줄 서기. 가이드 투어 만나는 시간이 더 이르면 정원·점심 시간을 줄이기','큰 가방은 보관소 (기내용 크기 이상 반입 불가)'],
-      links:[A('마이리얼트립 베르사유 전체', 'https://www.myrealtrip.com/search?q=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0%20%EA%B0%80%EC%9D%B4%EB%93%9C'), A('네이버에서 찾기', 'https://search.naver.com/search.naver?query=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0+%ED%95%9C%EA%B5%AD%EC%96%B4+%EA%B0%80%EC%9D%B4%EB%93%9C+%ED%88%AC%EC%96%B4'), A('공식 운영 정보', LINKS.versailles)], wc:'입구 쪽 있음'}),
+      links:[A('🎧 오디오 가이드', 'versailles/'), A('마이리얼트립 베르사유 전체', 'https://www.myrealtrip.com/search?q=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0%20%EA%B0%80%EC%9D%B4%EB%93%9C'), A('네이버에서 찾기', 'https://search.naver.com/search.naver?query=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0+%ED%95%9C%EA%B5%AD%EC%96%B4+%EA%B0%80%EC%9D%B4%EB%93%9C+%ED%88%AC%EC%96%B4'), A('공식 운영 정보', LINKS.versailles)], wc:'입구 쪽 있음'}),
     P('Gare Versailles', {id:'8', kind:'move', time:'17:00', name:'RER C로 복귀', one:'Saint-Michel 또는 Musée Orsay 방면, 약 40분. 어두워지기 전에 정원을 못 보면 테라스에서만', lat:48.8031, lng:2.1255, move:'RER C 40분 + Metro'}),
     P('Citadines Opéra Paris', {id:'9', kind:'hotel', time:'18:15', name:'숙소 도착 · 휴식', one:'18:45쯤 Dubillot으로 출발. 기차가 밀리면 예약을 19:30으로 미루기', lat:48.8713615, lng:2.3383027}),
     P('Brasserie Dubillot', {ig:'brasseriedubillot', id:'10', kind:'food', time:'19:15–20:45', name:'Brasserie Dubillot (저녁)', one:'선아 리스트. 생드니 거리 인기 브라세리 (★4.7, 리뷰 1.1만). 클래식 프렌치를 착한 가격에', move:'숙소에서 도보 15분 (Metro 8/9 Strasbourg-Saint-Denis)',
@@ -364,7 +364,7 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
     P('Citadines Opéra Paris', {id:'11', kind:'hotel', time:'21:00', name:'숙소 복귀', one:'내일(수)은 18:30 훠궈 저녁이라 오늘은 일찍 쉬기', lat:48.8713615, lng:2.3383027}),
     P('Bouillon Chartier Grands Boulevards', {id:'10b', kind:'food', time:'대안', name:'Bouillon Chartier (저녁)', one:'나가서 먹고 싶을 때. 숙소에서 도보 10분. 예약 안 받고 줄이 길 수 있어요', alt:true}),
   ],
-  todo:['베르사유 한국어 가이드 또는 코미꼬 오디오가이드 앱·이어폰 미리 세팅','RER C 시각표·마레→Saint-Michel 환승 구글맵 확인','가볍게 챙길 간식 (궁전 안은 취식 금지)','Brasserie Dubillot 19:15 예약 (lanouvellegarde.com)']
+  todo:['숙소 와이파이에서 오디오 가이드 열고 저장 완료 확인, 이어폰 챙기기','14:30 티켓 QR 스크린샷','RER C 시각표·마레→Saint-Michel 환승 구글맵 확인','가볍게 챙길 간식 (궁전 안은 취식 금지)','Brasserie Dubillot 19:15 예약 (lanouvellegarde.com)']
 });
 
 // ======================= DAY 12/23 =======================
