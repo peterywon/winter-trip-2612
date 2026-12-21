@@ -121,7 +121,7 @@ pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
 <tr><td>12/19 (토)</td><td>Leman Locke Aldgate*</td><td>—</td><td>노팅힐 → Cheeky Scone → Anna + Nina · 메릴본 점심 → 뉴 본드 스트리트 → 포트넘 → 리젠트 · 리버티 → 소호 · Bertaux → 코벤트 가든 저녁 → 빅벤 · 런던아이 야경</td></tr>
 <tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → Zara Home → 방돔·리츠 → 샤넬 두 곳 → Bouillon République</td></tr>
 <tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Leonie 아침 → 몽마르트(오전) → Le Poulbot → 바게트 → Momus 커피 → Café Marly → 오텔 드 라 마린 → 알렉상드르 3세 다리 노을 → Dior → 샹젤리제 저녁 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
-<tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>마레 오전(Brigat' · 보주 광장 · Merci) → 베르사유 정원 → 궁전(14:00 입장) → 17:45 귀가 → Brasserie Dubillot 저녁</td></tr>
+<tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>마레 오전(Brigat' · 보주 광장 · Merci) → 베르사유 정원 → 궁전(14:30 입장) → 18:15 귀가 → Brasserie Dubillot 저녁</td></tr>
 <tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Tapisserie → Utopie → Crêperie Gigi → Cuvée Noire 커피 → 가르니에 내부 → <b>샤넬(Cambon · Faubourg)</b> → 프랭탕 → XiaoLongKan 훠궈 18:30 → Stohrer · Monocle</td></tr>
 <tr><td>12/24 (목)</td><td>—</td><td>CDG 10:10 출발</td><td>06:30 호텔 출발 (택시 정액 €56)</td></tr>
 </table>
@@ -331,10 +331,10 @@ pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (�
 });
 
 // ======================= DAY 12/22 =======================
-pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 마레 오전 → 베르사유 정원 → 궁전(14:00 입장) → 17시대 귀가',
+pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 마레 오전 → 베르사유 정원 → 궁전(14:30 입장) → 17시대 귀가',
   sub:'화요일: 베르사유 열고(월요일 휴관) 루브르 닫는 날이라 베르사유에 딱 맞아요',
   banners:[['red','<b>한국어 가이드 투어로 갈 예정</b> → 아래 7번 카드에 후보 상품 정리. <b>입장권을 먼저 따로 사지 마세요.</b> 가이드 단체 입장 상품은 여행사가 입장권을 일괄 구매하고, 개인이 산 티켓으로는 참여가 안 되는 경우가 많아요 (예: 모나미프랑스 상품 안내). 상품 시간(오전/오후)이 정해지면 이 날 동선 순서를 그에 맞게 바꿔드릴게요.'],
-           ['','<b>12/21 변경</b>: 베르사유 궁전은 <b>14:00 입장</b>. 오전은 수요일 일정이던 마레(Brigat · 보주 광장 · Merci)를 가져왔고, 정원을 먼저 본 뒤 궁전(오디오가이드, 메인만 약 2시간)을 보고 5~6시에 돌아와 끝내요. 점심은 Brigat 빵으로 아점 후 스킵. 노트르담·La Maison de Isabelle은 수요일 대안으로 옮겼어요.'],
+           ['','<b>12/21 변경</b>: 베르사유 궁전은 <b>14:30 입장</b>. 오전은 수요일 일정이던 마레(Brigat · 보주 광장 · Merci)를 가져왔고, 정원을 먼저 본 뒤 궁전(오디오가이드, 메인만 약 2시간)을 보고 5~6시에 돌아와 끝내요. 점심은 Brigat 빵으로 아점 후 스킵. 노트르담·La Maison de Isabelle은 수요일 대안으로 옮겼어요.'],
            ['blue','교통: 2026년부터 <b>metro-train-RER 티켓 €2.55 한 장</b>으로 베르사유까지 가요 (공항만 예외). Navigo 주간권도 포함.']],
   stops:[
     P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'09:15', name:'출발', one:'Metro 8 Richelieu-Drouot → Chemin Vert (환승 없이 약 20분). 아침은 Brigat 빵으로', lat:48.8713615, lng:2.3383027, move:'Metro 8로 20분'}),
@@ -344,9 +344,9 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
     P('Merci 111 Boulevard Beaumarchais', {ig:'merciparis', id:'4', kind:'shop', time:'10:35–11:05', name:'Merci 편집숍', one:'선아 리스트. 입구 빨간 피아트가 상징. 리빙·문구·향수. 평일 10:30 오픈',
       move:'Metro로 Saint-Michel Notre-Dame까지 (환승은 구글맵)', hours:'월–금 10:30–20:00, 주말 10:00–20:00 (구글맵)', wc:'있음 (지하 카페)'}),
     P('Saint-Michel Notre-Dame RER', {id:'5', kind:'move', time:'11:10', name:'Metro → RER C → Versailles Château Rive Gauche', one:'마레에서 Saint-Michel Notre-Dame까지 지하철 후 RER C 환승 없이 40분. 전체 약 1시간, 구글맵에서 그날 시각표 확인. 역에서 궁전까지 도보 10분', lat:48.8537, lng:2.3446, move:'약 1시간'}),
-    P('Château de Versailles gardens', {ig:'jardinsdeversailles', id:'6', kind:'sight', time:'12:15–13:30', name:'정원 (먼저)', one:'분수 정원 → 라토나 분수까지. 대운하는 멀어서 건너뛰어요. 겨울이라 분수쇼 없고 무료. 비 오면 건너뛰고 일찍 점심',
+    P('Château de Versailles gardens', {ig:'jardinsdeversailles', id:'6', kind:'sight', time:'12:15–14:00', name:'정원 (먼저)', one:'분수 정원 → 라토나 분수까지. 대운하는 멀어서 건너뛰어요. 겨울이라 분수쇼 없고 무료. 비 오면 건너뛰고 일찍 점심',
       lat:48.8049, lng:2.1203, do:['트리아농은 가이드 투어 후 시간이 있으면(12:00 개장, 도보 25분) — 보통은 어려워요']}),
-    P('Château de Versailles', {id:'7', kind:'sight', time:'14:00–16:15', name:'베르사유 궁전', one:'거울의 방, 왕의 아파트, 왕비의 침실', move:'정원에서 도보 5분 → 입구 줄(보안검색)은 13:40부터',
+    P('Château de Versailles', {id:'7', kind:'sight', time:'14:30–16:45', name:'베르사유 궁전', one:'거울의 방, 왕의 아파트, 왕비의 침실', move:'정원에서 도보 5분 → 입구 줄(보안검색)은 14:10부터',
       do:['<b>한국어 가이드 후보</b> (마이리얼트립, 2026-12-12 확인한 가격·평점. 화요일 12/22 가능 여부와 만나는 시간은 각 상품에서 확인):',
           '① <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3434603">[모나미프랑스] 전용차량 반일 <b>오후</b>투어 · 국가공인가이드 내부해설</a> — 50,000원, ★4.7 (후기 513), 5시간 40분, 차량이동, 최소 4명. 입장권은 여행사가 대행 구매(겨울 €25, 궁전·정원·트리아농). 후기 가장 많음',
           '② <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3851280">[프라이빗] 베르사유 가이드 투어 (프랑스 공식 한인 해설) · 전용문 입장</a> — 60,000원, ★4.7 (50), 도보이동(현장 미팅). 우리 둘만 → 시간 조율 쉬움',
@@ -355,16 +355,16 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
           '⑤ (저렴) <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/4848468">오픈런 가이드 · 입장 후 자유 일정 · 현장 미팅</a> — 15,000원, ★5.0 (3). 오전 첫 입장 + 짧은 설명 후 자유관람. 후기 적음',
           '(가이드 없이) <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/6205953">코미꼬 유튜버 한국어 오디오가이드</a> — 36,000원, ★4.9 (28)',
           '프랑스 법상 궁전 일부 방은 가이드 육성 해설이 안 돼서 헤드셋을 쓰는 경우가 많아요',
-          '<b>14:00 입장 기준</b>: 13:40에 줄 서기. 가이드 투어 만나는 시간이 더 이르면 정원·점심 시간을 줄이기','큰 가방은 보관소 (기내용 크기 이상 반입 불가)'],
+          '<b>14:30 입장 예약 (14:30~15:00 입장창)</b>: 14:10에 줄 서기. 가이드 투어 만나는 시간이 더 이르면 정원·점심 시간을 줄이기','큰 가방은 보관소 (기내용 크기 이상 반입 불가)'],
       links:[A('마이리얼트립 베르사유 전체', 'https://www.myrealtrip.com/search?q=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0%20%EA%B0%80%EC%9D%B4%EB%93%9C'), A('네이버에서 찾기', 'https://search.naver.com/search.naver?query=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0+%ED%95%9C%EA%B5%AD%EC%96%B4+%EA%B0%80%EC%9D%B4%EB%93%9C+%ED%88%AC%EC%96%B4'), A('공식 운영 정보', LINKS.versailles)], wc:'입구 쪽 있음'}),
-    P('Gare Versailles', {id:'8', kind:'move', time:'16:30', name:'RER C로 복귀', one:'Saint-Michel 또는 Musée Orsay 방면, 약 40분. 어두워지기 전에 정원을 못 보면 테라스에서만', lat:48.8031, lng:2.1255, move:'RER C 40분 + Metro'}),
-    P('Citadines Opéra Paris', {id:'9', kind:'hotel', time:'17:45', name:'숙소 도착 · 휴식', one:'18:40쯤 Dubillot으로 출발', lat:48.8713615, lng:2.3383027}),
-    P('Brasserie Dubillot', {ig:'brasseriedubillot', id:'10', kind:'food', time:'19:00–20:30', name:'Brasserie Dubillot (저녁)', one:'선아 리스트. 생드니 거리 인기 브라세리 (★4.7, 리뷰 1.1만). 클래식 프렌치를 착한 가격에', move:'숙소에서 도보 15분 (Metro 8/9 Strasbourg-Saint-Denis)',
+    P('Gare Versailles', {id:'8', kind:'move', time:'17:00', name:'RER C로 복귀', one:'Saint-Michel 또는 Musée Orsay 방면, 약 40분. 어두워지기 전에 정원을 못 보면 테라스에서만', lat:48.8031, lng:2.1255, move:'RER C 40분 + Metro'}),
+    P('Citadines Opéra Paris', {id:'9', kind:'hotel', time:'18:15', name:'숙소 도착 · 휴식', one:'18:45쯤 Dubillot으로 출발. 기차가 밀리면 예약을 19:30으로 미루기', lat:48.8713615, lng:2.3383027}),
+    P('Brasserie Dubillot', {ig:'brasseriedubillot', id:'10', kind:'food', time:'19:15–20:45', name:'Brasserie Dubillot (저녁)', one:'선아 리스트. 생드니 거리 인기 브라세리 (★4.7, 리뷰 1.1만). 클래식 프렌치를 착한 가격에', move:'숙소에서 도보 15분 (Metro 8/9 Strasbourg-Saint-Denis)',
       do:['어니언 수프, 스테이크 타르타르, 파리-브레스트(리뷰 키워드)','예약 권장 (lanouvellegarde.com)'], price:'1인 €25–40'}),
-    P('Citadines Opéra Paris', {id:'11', kind:'hotel', time:'20:50', name:'숙소 복귀', one:'내일(수)은 18:30 훠궈 저녁이라 오늘은 일찍 쉬기', lat:48.8713615, lng:2.3383027}),
+    P('Citadines Opéra Paris', {id:'11', kind:'hotel', time:'21:00', name:'숙소 복귀', one:'내일(수)은 18:30 훠궈 저녁이라 오늘은 일찍 쉬기', lat:48.8713615, lng:2.3383027}),
     P('Bouillon Chartier Grands Boulevards', {id:'10b', kind:'food', time:'대안', name:'Bouillon Chartier (저녁)', one:'나가서 먹고 싶을 때. 숙소에서 도보 10분. 예약 안 받고 줄이 길 수 있어요', alt:true}),
   ],
-  todo:['베르사유 한국어 가이드 또는 코미꼬 오디오가이드 앱·이어폰 미리 세팅','RER C 시각표·마레→Saint-Michel 환승 구글맵 확인','가볍게 챙길 간식 (궁전 안은 취식 금지)','Brasserie Dubillot 19:00 예약 (lanouvellegarde.com)']
+  todo:['베르사유 한국어 가이드 또는 코미꼬 오디오가이드 앱·이어폰 미리 세팅','RER C 시각표·마레→Saint-Michel 환승 구글맵 확인','가볍게 챙길 간식 (궁전 안은 취식 금지)','Brasserie Dubillot 19:15 예약 (lanouvellegarde.com)']
 });
 
 // ======================= DAY 12/23 =======================
