@@ -122,7 +122,7 @@ pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
 <tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → Zara Home → 방돔·리츠 → 샤넬 두 곳 → Bouillon République</td></tr>
 <tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Leonie 아침 → 몽마르트(오전) → Le Poulbot → 바게트 → Momus 커피 → Café Marly → 오텔 드 라 마린 → 알렉상드르 3세 다리 노을 → Dior → 샹젤리제 저녁 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
 <tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>마레 오전(Brigat' · 보주 광장 · Merci) → 베르사유 정원 → 궁전(14:00 입장) → 17~18시 귀가, 저녁은 숙소</td></tr>
-<tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Cuvée Noire 커피 → Tapisserie → Utopie → Crêperie Gigi → 가르니에 내부 → <b>샤넬(Cambon · Faubourg)</b> → 프랭탕 → 몽토르게유(Stohrer · Monocle) → Brasserie Dubillot</td></tr>
+<tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Tapisserie → Utopie → Crêperie Gigi → Cuvée Noire 커피 → 가르니에 내부 → <b>샤넬(Cambon · Faubourg)</b> → 프랭탕 → 몽토르게유(Stohrer · Monocle) → Brasserie Dubillot</td></tr>
 <tr><td>12/24 (목)</td><td>—</td><td>CDG 10:10 출발</td><td>06:30 호텔 출발 (택시 정액 €56)</td></tr>
 </table>
 <p class="sub">* 런던 숙소는 시트의 "1일차 레만 로크 알드게이트" 기준이에요. 다른 곳이면 알려주세요, 동선 다시 맞출게요.</p>
@@ -366,21 +366,21 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
 });
 
 // ======================= DAY 12/23 =======================
-pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (수) 커피 → 디저트 투어 → 가르니에 → 샤넬 → 프랭탕 → 몽토르게유 저녁',
+pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (수) 디저트 투어 → 점심 → 가르니에 → 샤넬 → 프랭탕 → 몽토르게유 저녁',
   sub:'파리 마지막 날. 내일 06:30 출발이라 21시 전 복귀 목표',
-  banners:[['','마레 오전(보주 광장 · Brigat · Merci)은 12/22 아침으로 옮겼어요. 대신 <b>가르니에 다음에 샤넬(Cambon · Faubourg)</b>을 넣었어요. 노트르담과 La Maison de Isabelle은 아침 선택 카드로 내렸어요.'],
+  banners:[['','<b>동쪽에서 서쪽으로 한 번만 쓸고 가는 동선</b>이에요. 오전 Tapisserie → Utopie → Gigi(동쪽) → Cuvée Noire → 가르니에 → 샤넬 → 프랭탕(서쪽) → 숙소. 아침은 09:30 출발로 여유를 줬어요 (내일 06:30 출발). 노트르담·La Maison de Isabelle은 선택 카드예요.'],
            ['blue','디저트가 많아요. Tapisserie·Brigat\'·Utopie·Stohrer 중 배부르면 사진만 찍거나 테이크아웃해서 숙소에서 먹어도 돼요.']],
   stops:[
-    P('Cuvée Noire Petits Carreaux', {ig:'cuveenoire', id:'1', kind:'dessert', time:'08:30–08:50', name:'Cuvée Noire (아침 커피)', one:'선아 리스트. 프티 카로 거리 스페셜티 커피. 수 08:00–18:00 (구글맵)',
-      move:'숙소에서 동쪽 도보 12분', do:['테이크아웃 커피 들고 Bonne Nouvelle 역 (도보 3분)']}),
-    P('Tapisserie patisserie Paris', {ig:'tapisseriepatisserie', id:'2', kind:'dessert', time:'09:30–10:05', name:'Tapisserie (베이비슈 · 타르트)', one:'시트의 "베이비슈? 맛집". 평일 08:30 오픈',
+    P('Tapisserie patisserie Paris', {ig:'tapisseriepatisserie', id:'1', kind:'dessert', time:'10:00–10:35', name:'Tapisserie (베이비슈 · 타르트)', one:'시트의 "베이비슈? 맛집". 평일 08:30 오픈',
       lat:48.8535421, lng:2.3799766, addr:'65 Rue de Charonne, 75011',
-      move:'Metro 8 Bonne Nouvelle → Ledru-Rollin (환승 없음, 약 12분)', hours:'월–금 08:30–19:00 (구글맵)'}),
-    P('Boulangerie Utopie', {id:'3', kind:'dessert', time:'10:45–11:05', name:'Boulangerie Utopie', one:'선아 리스트. 오베르캄프 동네 인기 빵집 (★4.4, 리뷰 4천+). 수 07:00–20:00, <b>월요일 휴무</b> (구글맵)',
-      move:'Tapisserie에서 Metro/도보 약 15분 → Gigi까지 도보 15분', do:['검은 참깨 에클레어 등 창작 빵이 유명','테이크아웃 → 저녁 간식']}),
-    P('Crêperie Gigi', {id:'4', kind:'food', time:'11:45–12:45', name:'Crêperie Gigi (갈레트 점심)', one:'선아 리스트. 탕플 시장 옆 크레프집 (★4.7). 수 10:00–17:30, <b>월·화 휴무</b> (구글맵)',
-      move:'도보 6분', do:['갈레트(메밀) + 시드르, 디저트 크레프','수요일 10:00부터 영업, 피크 전 도착']}),
+      move:'Utopie까지 Metro/도보 약 15분', hours:'월–금 08:30–19:00 (구글맵)'}),
+    P('Boulangerie Utopie', {id:'2', kind:'dessert', time:'10:50–11:10', name:'Boulangerie Utopie', one:'선아 리스트. 오베르캄프 동네 인기 빵집 (★4.4, 리뷰 4천+). 수 07:00–20:00, <b>월요일 휴무</b> (구글맵)',
+      move:'Gigi까지 도보 약 8분', do:['검은 참깨 에클레어 등 창작 빵이 유명','테이크아웃 → 저녁 간식']}),
+    P('Crêperie Gigi', {id:'3', kind:'food', time:'11:30–12:30', name:'Crêperie Gigi (갈레트 점심)', one:'선아 리스트. 탕플 시장 옆 크레프집 (★4.7). 수 10:00–17:30, <b>월·화 휴무</b> (구글맵)',
+      move:'서쪽으로 도보 20~25분 (Cuvée Noire까지)', do:['갈레트(메밀) + 시드르, 디저트 크레프','수요일 10:00부터 영업, 피크 전 도착']}),
     P('Breizh Café Marais Vieille du Temple', {id:'7b', kind:'food', time:'대안', name:'Breizh Café', one:'이전 계획. Gigi 대기가 길면 남쪽 도보 12분. 매일 09:00–23:00', alt:true}),
+    P('Cuvée Noire Petits Carreaux', {ig:'cuveenoire', id:'4', kind:'dessert', time:'12:55–13:15', name:'Cuvée Noire (점심 후 커피)', one:'선아 리스트. 프티 카로 거리 스페셜티 커피. 수 08:00–18:00 (구글맵)',
+      move:'가르니에까지 도보 15분', do:['테이크아웃 커피 들고 가르니에 쪽으로']}),
     P('Palais Garnier', {id:'5', kind:'sight', time:'13:40–14:55', name:'오페라 가르니에 내부', one:'선아 리스트. 대계단, 샤갈 천장, 그랑 푸아예. 공연·리허설 날은 일부 닫힘',
       move:'Metro 3 Temple → Opéra (환승 없음 약 15분)', links:[A('관람 예약', LINKS.garnier)], price:'약 €15–20'}),
     P('Chanel 31 rue Cambon Paris', {id:'6', kind:'shop', time:'15:15–15:40', name:'샤넬 본점 31 Rue Cambon', one:'일요일에 못 본 구경. 수요일 10:00–19:00 (구글맵). 가르니에에서 방돔 광장 쪽으로 도보 15분',
