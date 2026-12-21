@@ -121,7 +121,7 @@ pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
 <tr><td>12/19 (토)</td><td>Leman Locke Aldgate*</td><td>—</td><td>노팅힐 → Cheeky Scone → Anna + Nina · 메릴본 점심 → 뉴 본드 스트리트 → 포트넘 → 리젠트 · 리버티 → 소호 · Bertaux → 코벤트 가든 저녁 → 빅벤 · 런던아이 야경</td></tr>
 <tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → Zara Home → 방돔·리츠 → 샤넬 두 곳 → Bouillon République</td></tr>
 <tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Leonie 아침 → 몽마르트(오전) → Le Poulbot → 바게트 → Momus 커피 → Café Marly → 오텔 드 라 마린 → 알렉상드르 3세 다리 노을 → Dior → 샹젤리제 저녁 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
-<tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>베르사유 하루 (궁전 09:00 입장) → 노트르담 → La Maison d'Isabelle 크루아상 → Les Antiquaires 저녁</td></tr>
+<tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>La Maison d'Isabelle 크루아상 → 노트르담(오전) → 베르사유(궁전 14:00 입장) → 생제르맹 → Les Antiquaires 저녁</td></tr>
 <tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Cuvée Noire 커피 → Tapisserie → 보주광장 → Brigat → Merci → Utopie → Crêperie Gigi → 가르니에 내부 → 프랭탕 루프탑 → 몽토르게유(Stohrer · Monocle) → Brasserie Dubillot</td></tr>
 <tr><td>12/24 (목)</td><td>—</td><td>CDG 10:10 출발</td><td>06:30 호텔 출발 (택시 정액 €56)</td></tr>
 </table>
@@ -331,17 +331,23 @@ pages.push({key:'d21', md:1221, tab:'12/21 월', city:'파리', title:'12/21 (�
 });
 
 // ======================= DAY 12/22 =======================
-pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 베르사유 하루 → 노트르담 → 생제르맹 크루아상 → Les Antiquaires 저녁',
+pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/22 (화) 노트르담(오전) → 베르사유(14:00 입장) → 생제르맹 → Les Antiquaires 저녁',
   sub:'화요일: 베르사유 열고(월요일 휴관) 루브르 닫는 날이라 베르사유에 딱 맞아요',
-  banners:[['red','<b>한국어 가이드 투어로 갈 예정</b> → 아래 3번 카드에 후보 상품 정리. <b>입장권을 먼저 따로 사지 마세요.</b> 가이드 단체 입장 상품은 여행사가 입장권을 일괄 구매하고, 개인이 산 티켓으로는 참여가 안 되는 경우가 많아요 (예: 모나미프랑스 상품 안내). 상품 시간(오전/오후)이 정해지면 이 날 동선 순서를 그에 맞게 바꿔드릴게요.'],
-           ['','지금 동선은 오전 09:00 입장 기준이에요. 오후 투어를 고르면: 오전에 시내(노트르담·생제르맹) → 오후 베르사유 → 저녁 순서로 뒤집으면 돼요. 정원은 겨울 무료(분수 쇼 없음).'],
+  banners:[['red','<b>한국어 가이드 투어로 갈 예정</b> → 아래 7번 카드에 후보 상품 정리. <b>입장권을 먼저 따로 사지 마세요.</b> 가이드 단체 입장 상품은 여행사가 입장권을 일괄 구매하고, 개인이 산 티켓으로는 참여가 안 되는 경우가 많아요 (예: 모나미프랑스 상품 안내). 상품 시간(오전/오후)이 정해지면 이 날 동선 순서를 그에 맞게 바꿔드릴게요.'],
+           ['','<b>12/21 변경</b>: 베르사유 궁전 티켓이 <b>14:00 입장</b>이라 오전은 노트르담, 정오 전후 점심, 오후 궁전 순서로 바꿨어요. 정원은 짧게 (겨울 무료, 분수쇼 없음). 비 오는 오전은 노트르담(실내)이 맞아요.'],
            ['blue','교통: 2026년부터 <b>metro-train-RER 티켓 €2.55 한 장</b>으로 베르사유까지 가요 (공항만 예외). Navigo 주간권도 포함.']],
   stops:[
-    P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'07:45', name:'출발 (아침은 가는 길에)', one:'근처 빵집에서 크루아상', lat:48.8713615, lng:2.3383027}),
-    P('Gare Saint-Lazare', {id:'2', kind:'move', time:'08:05', name:'생라자르역 → 베르사유 리브 드루아트', one:'Transilien L 선, 약 35분 → 역에서 궁전까지 도보 18분',
-      lat:48.8760701, lng:2.3263939, move:'도보 12분',
-      do:['대안: RER C (Invalides 등) → Versailles Château Rive Gauche, 궁전까지 도보 10분 (더 가까움). 구글맵이 그날 빠른 쪽 알려줌']}),
-    P('Château de Versailles', {id:'3', kind:'sight', time:'09:00–11:30', name:'베르사유 궁전', one:'거울의 방, 왕의 아파트, 왕비의 침실', move:'기차 35분 + 도보 18분',
+    P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'07:30', name:'출발', one:'Metro 8 Richelieu-Drouot → Odéon 환승 10 → Maubert-Mutualité (약 30분, 구글맵 확인)', lat:48.8713615, lng:2.3383027}),
+    P("La Maison d'Isabelle", {id:'2', kind:'dessert', time:'08:00–08:25', name:"La Maison d'Isabelle (아침 크루아상)", one:'선아 리스트. 파리 최고 버터 크루아상 대회 우승 빵집. 화 06:00–20:00, <b>월요일 휴무</b> (구글맵). 아침이라 빵이 다 있어요',
+      move:'센강 쪽으로 도보 8분 (노트르담)', do:['크루아상 + 커피, 먹고 걸어가기 (성당 안에서는 못 먹어요)']}),
+    P('Notre-Dame de Paris', {id:'3', kind:'sight', time:'08:30–09:45', name:'노트르담 대성당', one:'내부 무료, 내부 30~45분. 화요일 07:55–19:00 (구글맵). 72시간 전부터 시간 예약 가능(무료), 없어도 줄 서면 입장. 08:30은 줄이 짧아요',
+      move:'시테섬 센강변 산책 후 RER C Saint-Michel Notre-Dame 역으로 도보 5분', do:['정면 파사드·광장(파르비) 사진 5~10분','가방 검사 있음, 음식은 밖에서'], links:[A('공식', LINKS.notredame)]}),
+    P('Saint-Michel Notre-Dame RER', {id:'4', kind:'move', time:'10:15', name:'RER C → Versailles Château Rive Gauche', one:'환승 없이 약 40분, 역에서 궁전까지 도보 10분 (구글맵에서 그날 시각표 확인)', lat:48.8537, lng:2.3446, move:'기차 40분 + 도보 10분'}),
+    P('Château de Versailles gardens', {id:'5', kind:'sight', time:'11:15–12:10', name:'정원 (짧게)', one:'분수 정원 → 라토나 분수까지. 대운하는 멀어서 건너뛰어요. 겨울이라 분수쇼 없고 무료. 비 오면 건너뛰고 일찍 점심',
+      lat:48.8049, lng:2.1203, do:['트리아농은 가이드 투어 후 시간이 있으면(12:00 개장, 도보 25분) — 보통은 어려워요']}),
+    P('Ore Ducasse au Château de Versailles', {id:'6', kind:'food', time:'12:15–13:15', name:'Ore – Ducasse (궁전 안 점심)', one:'알랭 뒤카스의 궁전 내 레스토랑. 월요일 휴무. 입장 전 점심으로 시간 맞춤',
+      move:'정원에서 도보 10분 (Pavillon Dufour)', price:'1인 €35–60', do:['예약 권장 (자리 없으면 마을 쪽 식당)','간단히 먹고 13:40 입구 줄']}),
+    P('Château de Versailles', {id:'7', kind:'sight', time:'14:00–17:00', name:'베르사유 궁전', one:'거울의 방, 왕의 아파트, 왕비의 침실', move:'점심 후 도보 3분 → 입구 줄(보안검색)은 13:40부터',
       do:['<b>한국어 가이드 후보</b> (마이리얼트립, 2026-12-12 확인한 가격·평점. 화요일 12/22 가능 여부와 만나는 시간은 각 상품에서 확인):',
           '① <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3434603">[모나미프랑스] 전용차량 반일 <b>오후</b>투어 · 국가공인가이드 내부해설</a> — 50,000원, ★4.7 (후기 513), 5시간 40분, 차량이동, 최소 4명. 입장권은 여행사가 대행 구매(겨울 €25, 궁전·정원·트리아농). 후기 가장 많음',
           '② <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/3851280">[프라이빗] 베르사유 가이드 투어 (프랑스 공식 한인 해설) · 전용문 입장</a> — 60,000원, ★4.7 (50), 도보이동(현장 미팅). 우리 둘만 → 시간 조율 쉬움',
@@ -350,23 +356,16 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
           '⑤ (저렴) <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/4848468">오픈런 가이드 · 입장 후 자유 일정 · 현장 미팅</a> — 15,000원, ★5.0 (3). 오전 첫 입장 + 짧은 설명 후 자유관람. 후기 적음',
           '(가이드 없이) <a target="_blank" rel="noopener" href="https://experiences.myrealtrip.com/products/6205953">코미꼬 유튜버 한국어 오디오가이드</a> — 36,000원, ★4.9 (28)',
           '프랑스 법상 궁전 일부 방은 가이드 육성 해설이 안 돼서 헤드셋을 쓰는 경우가 많아요',
-          '큰 가방은 보관소 (기내용 크기 이상 반입 불가)'],
+          '<b>14:00 입장 기준</b>: 13:40에 줄 서기. 가이드 투어 만나는 시간이 더 이르면 정원·점심 시간을 줄이기','큰 가방은 보관소 (기내용 크기 이상 반입 불가)'],
       links:[A('마이리얼트립 베르사유 전체', 'https://www.myrealtrip.com/search?q=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0%20%EA%B0%80%EC%9D%B4%EB%93%9C'), A('네이버에서 찾기', 'https://search.naver.com/search.naver?query=%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0+%ED%95%9C%EA%B5%AD%EC%96%B4+%EA%B0%80%EC%9D%B4%EB%93%9C+%ED%88%AC%EC%96%B4'), A('공식 운영 정보', LINKS.versailles)], wc:'입구 쪽 있음'}),
-    P('Ore Ducasse au Château de Versailles', {id:'4', kind:'food', time:'11:45–12:45', name:'Ore – Ducasse (궁전 안 점심)', one:'알랭 뒤카스의 궁전 내 레스토랑. 사람 몰리기 전 이른 점심. 월요일 휴무',
-      move:'궁전 안 Pavillon Dufour', price:'1인 €35–60', do:['예약 권장']}),
-    P('Château de Versailles gardens', {id:'5', kind:'sight', time:'13:00–15:30', name:'정원 → 트리아농 · 왕비의 촌락', one:'정원 걸어서 or 꼬마기차. 트리아농은 12:00부터',
-      lat:48.8116, lng:2.1103, do:['Petit Trianon 안 Angelina에서 핫초코·몽블랑 (화요일 영업, 구글맵 확인)','15:30에는 역으로 출발']}),
-    P('Notre-Dame de Paris', {id:'6', kind:'sight', time:'16:45–17:45', name:'노트르담 대성당', one:'무료. 화요일 07:55–19:00 (구글맵). 72시간 전부터 시간 예약 가능, 없어도 줄 서면 입장',
-      move:'RER C Versailles Château Rive Gauche → Saint-Michel Notre-Dame (환승 없음, 약 40분)', links:[A('공식', LINKS.notredame)]}),
-    P("La Maison d'Isabelle", {id:'7', kind:'dessert', time:'17:50–18:05', name:"La Maison d'Isabelle (크루아상)", one:'선아 리스트. 파리 최고 버터 크루아상 대회 우승 빵집. 화 06:00–20:00, <b>월요일 휴무</b> (구글맵)',
-      move:'다리 건너 생제르맹 대로 쪽 도보 7분', do:['크루아상은 오후면 품절일 수 있어요 → 남은 빵으로']}),
-    P('Les Antiquaires', {id:'8', kind:'food', time:'18:45–20:15', name:'Les Antiquaires (저녁)', one:'선아 리스트. 오르세 미술관 옆 Rue du Bac 모퉁이 비스트로 (★4.6). 매일 08:00–02:00 (구글맵)',
-      move:'생제르맹 대로 따라 서쪽 도보 25분 (생제르맹 데 프레 크리스마스 조명) 또는 Metro 10 Maubert → Sèvres-Babylone 환승 12 → Rue du Bac',
-      do:['어니언 수프, 에스카르고, 스테이크 프리트, 크렘 브륄레','예약 권장'], price:'1인 €35–50'}),
-    P('Citadines Opéra Paris', {id:'9', kind:'hotel', time:'20:45', name:'숙소 복귀', one:'Metro 12 Rue du Bac → Madeleine 환승 8 → Richelieu-Drouot (약 20분), 또는 루아얄 다리 건너 Uber 10분', lat:48.8713615, lng:2.3383027}),
-    P('Le Procope Paris', {id:'8b', kind:'food', time:'대안', name:'Le Procope', one:'이전 계획. 파리에서 가장 오래된 카페 레스토랑. Les Antiquaires 가는 길(Odéon)에 있어요', lat:48.8530, lng:2.3389, alt:true}),
+    P('Saint-Germain-des-Prés', {id:'8', kind:'sight', time:'18:05–18:55', name:'생제르맹 산책 (크리스마스 조명)', one:'RER C로 Saint-Michel 도착(약 18:00) → 생제르맹 대로 따라 서쪽으로. 카페 한 번 쉬어도 좋아요', lat:48.8539, lng:2.3338, move:'도보 15분 → Rue du Bac'}),
+    P('Les Antiquaires', {id:'9', kind:'food', time:'19:00–20:30', name:'Les Antiquaires (저녁)', one:'선아 리스트. 오르세 미술관 옆 Rue du Bac 모퉁이 비스트로 (★4.6). 매일 08:00–02:00 (구글맵)',
+      move:'Metro 12 Rue du Bac → Madeleine 환승 8 → Richelieu-Drouot (약 20분)',
+      do:['어니언 수프, 에스카르고, 스테이크 프리트, 크렘 브륄레','예약 권장 (19:00)'], price:'1인 €35–50'}),
+    P('Citadines Opéra Paris', {id:'10', kind:'hotel', time:'21:00', name:'숙소 복귀', one:'Metro 12 Rue du Bac → Madeleine 환승 8 → Richelieu-Drouot', lat:48.8713615, lng:2.3383027}),
+    P('Le Procope Paris', {id:'9b', kind:'food', time:'대안', name:'Le Procope', one:'이전 계획. 파리에서 가장 오래된 카페 레스토랑. 생제르맹 산책 길(Odéon)에 있어요', lat:48.8530, lng:2.3389, alt:true}),
   ],
-  todo:['베르사유 한국어 가이드 투어 고르고 예약 (입장권은 여행사 안내 따르기)','Ore 점심 예약 (선택)','Les Antiquaires 저녁 예약','노트르담 시간 예약 (방문 72시간 전 = 12/19부터 열림, 선택)']
+  todo:['노트르담 08:30 전후 시간 예약 (무료, 72시간 전부터)','베르사유 한국어 가이드 투어 만나는 시간 확인 (14:00 입장과 맞는지)','Ore 점심 12:15 예약 (선택)','Les Antiquaires 19:00 저녁 예약','RER C 시각표 확인']
 });
 
 // ======================= DAY 12/23 =======================
@@ -490,7 +489,7 @@ pages.push({key:'prep', tab:'서류·준비', title:'서류 · 유로스타 · �
 <li>런던탑 12/18</li>
 <li>가르니에 12/23 14:30</li>
 <li>개선문 12/21 (현장 가능)</li>
-<li>식당: Le Procope, Breizh Café, Bancone (선택: Ore)</li>
+<li>식당: Les Antiquaires, Breizh Café, Bancone (선택: Ore)</li>
 </ul>`],
     ['그 외', `<ul>
 <li>전원: 프랑스 C/E형, 영국 G형 → 멀티 어댑터</li>
@@ -502,7 +501,7 @@ pages.push({key:'prep', tab:'서류·준비', title:'서류 · 유로스타 · �
   ],
   todos:[
     {key:'prep-docs', title:'서류', items:['여권 2개 (ETA 신청한 여권)','UK ETA 2명 승인 확인','미국 재입국 서류 <b>원본</b>','항공권·숙소 확인서 PDF 폰에 저장','여행자 보험']},
-    {key:'prep-book', title:'예약', items:['베르사유 12/22 한국어 가이드 투어','윈터 원더랜드 12/19','런던아이 12/19','더 샤드 12/18','런던탑 12/18','가르니에 12/23','Le Procope 12/22 19:00','Breizh Café 12/23 12:30','12/24 06:30 공항 택시']},
+    {key:'prep-book', title:'예약', items:['베르사유 12/22 한국어 가이드 투어','윈터 원더랜드 12/19','런던아이 12/19','더 샤드 12/18','런던탑 12/18','가르니에 12/23','Les Antiquaires 12/22 19:00','Breizh Café 12/23 12:30','12/24 06:30 공항 택시']},
     {key:'prep-apps', title:'앱 설치', items:['Citymapper','IDFM 또는 Bonjour RATP (+ Apple Wallet Navigo)','TfL Go','Uber · G7','Eurostar','화장실: ICI Toilettes (파리)','eSIM 설치·활성화']},
     {key:'prep-pack', title:'짐', items:['멀티 어댑터 (C/E + G)','보조배터리','접이식 우산','편한 방수 신발','동전 조금 (유료 화장실)','크로스백 (소매치기 대비 앞으로 매기)']},
   ]
