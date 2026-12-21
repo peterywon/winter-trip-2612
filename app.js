@@ -6,6 +6,12 @@ const LS = 'trip2612:';
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+const igTag = s => {
+  if (s.kind === 'hotel' || s.kind === 'move') return '';
+  if (s.ig) return s.ig;
+  const base = String((s.wiki && s.wiki[1]) || s.q || s.name || '').split(',')[0];
+  return base.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&amp;|&/g, 'and').replace(/[^A-Za-z0-9]/g, '').toLowerCase().slice(0, 40);
+};
 const gPlace = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.q || p.name);
 const gDir = (p, mode) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.q || (p.lat+','+p.lng)) + '&travelmode=' + (mode||'transit');
 const uber = p => 'https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=' + p.lat + '&dropoff[longitude]=' + p.lng + '&dropoff[nickname]=' + encodeURIComponent(p.name);
@@ -106,6 +112,7 @@ function stopHTML(s, prev){
   if (s.lat || s.q) h += '<a class="g" target="_blank" rel="noopener" href="'+gPlace(s)+'">구글맵</a><a target="_blank" rel="noopener" href="'+gDir(s)+'">대중교통 길찾기</a><a target="_blank" rel="noopener" href="'+gDir(s,'walking')+'">도보</a>';
   if (s.lat) h += '<a target="_blank" rel="noopener" href="'+uber(s)+'">Uber</a>';
   if (s.lat || s.q) h += '<a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(s.q || s.name)+'">사진 검색</a>';
+  { const tg = igTag(s); if (tg) h += '<a target="_blank" rel="noopener" href="https://www.instagram.com/explore/tags/'+tg+'/">인스타 #'+tg+'</a>'; }
   (s.links||[]).forEach(l => h += '<a target="_blank" rel="noopener" href="'+esc(l[1])+'">'+esc(l[0])+'</a>');
   h += '</div></div></div>';
   return h;
