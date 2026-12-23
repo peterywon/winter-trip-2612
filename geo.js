@@ -90,6 +90,8 @@ return {
 'Brasserie Dubillot': g(48.8680791,2.3519853,'Brasserie Dubillot, 222 Rue St Denis, 75002 Paris','222 Rue St Denis, 75002'),
 'Stohrer': g(48.8652644,2.3468149,'Stohrer, 51 Rue Montorgueil, 75002 Paris','51 Rue Montorgueil, 75002'),
 'Momus': g(48.8792719,2.3403284,'Momus, 44 Rue des Martyrs, 75009 Paris','44 Rue des Martyrs, 75009'),
+"L'Escargot Montorgueil": g(48.8641678,2.3467038,"L'Escargot Montorgueil, 38 Rue Montorgueil, 75001 Paris",'38 Rue Montorgueil, 75001'),
+'Galeries Lafayette Le Gourmet': g(48.8730999,2.3298644,'Galeries Lafayette Le Gourmet, 35 Bd Haussmann, 75009 Paris','35 Bd Haussmann, 75009'),
 'ZARA HOME Madeleine': g(48.8701354,2.3277811,'ZARA HOME, 2 Bd de la Madeleine, 75009 Paris','2 Bd de la Madeleine, 75009'),
 'The Monocle Café & Shop Paris': g(48.8662688,2.3452855,'The Monocle Café & Shop, 16 Rue Bachaumont, 75002 Paris','16 Rue Bachaumont, 75002'),
 'Cuvée Noire Petits Carreaux': g(48.8677525,2.3471849,"Cuvée Noire - Petits Carreaux, 78 Rue d'Aboukir, 75002 Paris","78 Rue d'Aboukir, 75002"),

@@ -122,7 +122,7 @@ pages.push({key:'overview', tab:'개요', title:'전체 일정 한눈에',
 <tr><td>12/20 (일)</td><td>Citadines Opéra</td><td>유로스타 런던 12:01 → 파리 15:29</td><td>16시부터: 라파예트 트리 → 오페라 → Zara Home → 방돔·리츠 → 샤넬 두 곳 → Bouillon République</td></tr>
 <tr><td>12/21 (월)</td><td>Citadines Opéra</td><td>—</td><td>Leonie 아침 → 몽마르트(오전) → Le Poulbot → 바게트 → Momus 커피 → Café Marly → 오텔 드 라 마린 → 알렉상드르 3세 다리 노을 → Dior → 샹젤리제 저녁 → 개선문 야경 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
 <tr><td>12/22 (화)</td><td>Citadines Opéra</td><td>—</td><td>마레 오전(Brigat' · 보주 광장 · Merci) → 베르사유 정원 → 궁전(14:30 입장) → 18:15 귀가 → Brasserie Dubillot 저녁</td></tr>
-<tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Tapisserie → Utopie → Crêperie Gigi → Cuvée Noire 커피 → 가르니에 내부 → <b>샤넬(Cambon · Faubourg)</b> → 프랭탕 → XiaoLongKan 훠궈 18:30 → Stohrer · Monocle</td></tr>
+<tr><td>12/23 (수)</td><td>Citadines Opéra</td><td>—</td><td>Merci → 에스카르고 점심(Montorgueil) → Stohrer → 가르니에(표 필요) → Zara Home → 라파예트 식품관 → 숙소 → XiaoLongKan 훠궈 18:30 → <b>튈르리 크리스마스 마켓(밤)</b></td></tr>
 <tr><td>12/24 (목)</td><td>—</td><td>CDG 10:10 출발</td><td>06:30 호텔 출발 (택시 정액 €56)</td></tr>
 </table>
 <p class="sub">* 런던 숙소는 시트의 "1일차 레만 로크 알드게이트" 기준이에요. 다른 곳이면 알려주세요, 동선 다시 맞출게요.</p>
@@ -368,41 +368,36 @@ pages.push({key:'d22', md:1222, tab:'12/22 화', city:'베르사유', title:'12/
 });
 
 // ======================= DAY 12/23 =======================
-pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (수) 디저트 투어 → 점심 → 가르니에 → 샤넬 → 프랭탕 → 훠궈 저녁',
-  sub:'파리 마지막 날. 내일 06:30 출발이라 21시 전 복귀 목표',
-  banners:[['','<b>동쪽에서 서쪽으로 한 번만 쓸고 가는 동선</b>이에요. 오전 Tapisserie → Utopie → Gigi(동쪽) → Cuvée Noire → 가르니에 → 샤넬 → 프랭탕(서쪽) → 숙소. 아침은 09:30 출발로 여유를 줬어요 (내일 06:30 출발). 노트르담·La Maison de Isabelle은 선택 카드예요.'],
-           ['blue','디저트가 많아요. Tapisserie·Brigat\'·Utopie·Stohrer 중 배부르면 사진만 찍거나 테이크아웃해서 숙소에서 먹어도 돼요.']],
+pages.push({key:'d23', md:1223, tab:'12/23 수', city:'파리', title:'12/23 (수) Merci → 에스카르고 점심 → 가르니에 → Zara Home → 라파예트 식품관 → 훠궈 → 크리스마스 마켓',
+  sub:'파리 마지막 날. 내일 06:30 출발이라 22시쯤 복귀',
+  banners:[['red','<b>가르니에는 표가 먼저예요.</b> 현장 판매가 없고, 오늘 10:20쯤 공식 사이트에서 자유 관람이 전 시간 매진이었어요. 가이드 투어 자리가 있는지 확인하고, 없으면 외관만 보고 넘어가요.'],
+           ['','<b>동쪽에서 시작해 숙소 쪽으로 돌아오는 동선</b>이에요. Merci(마레) → 몽토르게이 점심 → 오페라 주변 → 숙소에 짐 → 훠궈 → 튈르리 마켓.']],
   stops:[
-    P('Tapisserie patisserie Paris', {ig:'tapisseriepatisserie', id:'1', kind:'dessert', time:'10:00–10:35', name:'Tapisserie (베이비슈 · 타르트)', one:'시트의 "베이비슈? 맛집". 평일 08:30 오픈',
-      lat:48.8535421, lng:2.3799766, addr:'65 Rue de Charonne, 75011',
-      move:'Utopie까지 Metro/도보 약 15분', hours:'월–금 08:30–19:00 (구글맵)'}),
-    P('Boulangerie Utopie', {id:'2', kind:'dessert', time:'10:50–11:10', name:'Boulangerie Utopie', one:'선아 리스트. 오베르캄프 동네 인기 빵집 (★4.4, 리뷰 4천+). 수 07:00–20:00, <b>월요일 휴무</b> (구글맵)',
-      move:'Gigi까지 도보 약 8분', do:['검은 참깨 에클레어 등 창작 빵이 유명','테이크아웃 → 저녁 간식']}),
-    P('Crêperie Gigi', {id:'3', kind:'food', time:'11:30–12:30', name:'Crêperie Gigi (갈레트 점심)', one:'선아 리스트. 탕플 시장 옆 크레프집 (★4.7). 수 10:00–17:30, <b>월·화 휴무</b> (구글맵)',
-      move:'서쪽으로 도보 20~25분 (Cuvée Noire까지)', do:['갈레트(메밀) + 시드르, 디저트 크레프','수요일 10:00부터 영업, 피크 전 도착']}),
-    P('Breizh Café Marais Vieille du Temple', {id:'7b', kind:'food', time:'대안', name:'Breizh Café', one:'이전 계획. Gigi 대기가 길면 남쪽 도보 12분. 매일 09:00–23:00', alt:true}),
-    P('Cuvée Noire Petits Carreaux', {ig:'cuveenoire', id:'4', kind:'dessert', time:'12:55–13:15', name:'Cuvée Noire (점심 후 커피)', one:'선아 리스트. 프티 카로 거리 스페셜티 커피. 수 08:00–18:00 (구글맵)',
-      move:'가르니에까지 도보 15분', do:['테이크아웃 커피 들고 가르니에 쪽으로']}),
-    P('Palais Garnier', {id:'5', kind:'sight', time:'13:40–14:55', name:'오페라 가르니에 내부', one:'선아 리스트. 대계단, 샤갈 천장, 그랑 푸아예. 공연·리허설 날은 일부 닫힘',
-      move:'Metro 3 Temple → Opéra (환승 없음 약 15분)', links:[A('관람 예약', LINKS.garnier)], price:'약 €15–20'}),
-    P('Chanel 31 rue Cambon Paris', {id:'6', kind:'shop', time:'15:15–15:40', name:'샤넬 본점 31 Rue Cambon', one:'일요일에 못 본 구경. 수요일 10:00–19:00 (구글맵). 가르니에에서 방돔 광장 쪽으로 도보 15분',
-      move:'Rue Cambon → Faubourg Saint-Honoré 도보 12분', do:['쇼윈도 구경, 입장 줄이 있으면 밖에서만']}),
-    P('Chanel Faubourg Saint-Honoré', {id:'7', kind:'shop', time:'15:50–16:10', name:'샤넬 Faubourg Saint-Honoré', one:'일요일에 못 본 구경. 크리스마스 쇼윈도', move:'도보 18분 → 프랭탕 (또는 Metro Madeleine → Havre-Caumartin)', do:['사진 위주로 빠르게']}),
-    P('Printemps Haussmann', {id:'8', kind:'shop', time:'16:30–17:20', name:'프랭탕 쇼윈도 + 루프탑 노을', one:'크리스마스 쇼윈도(인형 연출) + 무료 테라스 (노을 16:57, 늦으면 쇼윈도·조명만). 마지막 쇼핑',
-      move:'도보 5분', wc:'있음'}),
-    P('Citadines Opéra Paris', {id:'9', kind:'hotel', time:'17:30–18:00', name:'숙소에서 짐 정리', one:'내일 새벽 출발. 쇼핑백 정리', lat:48.8713615, lng:2.3383027, move:'도보 12분'}),
-    P('XiaoLongKan', {id:'10', kind:'food', time:'18:30–19:45', name:'XiaoLongKan (훠궈 저녁)', one:'숙소에서 도보 6~8분 (8 Rue Saint-Marc). 구글 4.7 (리뷰 4,000+). 매일 12:00–14:30, 18:30–22:30',
-      move:'Stohrer까지 도보 8분', do:['예약 필수급 (구글맵 Find a table)','옷에 냄새가 배니 가디건 하나 가볍게'], price:'1인 €30–45'}),
-    P('Stohrer', {id:'11', kind:'dessert', time:'20:00–20:20', name:'Stohrer (1730년 제과점)', one:'선아 리스트. 파리에서 가장 오래된 파티스리. 바바 오 럼이 원조. 수 08:00–20:30 (구글맵)',
-      move:'Monocle까지 도보 2분', do:['바바 오 럼, 퓌 다무르(Puits d\'amour)','크리스마스 부슈 드 노엘 진열']}),
-    P('The Monocle Café & Shop Paris', {ig:'monoclecafe', id:'12', kind:'shop', time:'20:25–20:45', name:'Monocle Café &amp; Shop', one:'선아 리스트. 잡지 모노클의 카페 겸 숍. 매일 08:00–22:00 (구글맵)', move:'숙소까지 도보 12분 (선택, 피곤하면 건너뛰기)', do:['문구·가방 굿즈, 시나몬번']}),
-    P('Citadines Opéra Paris', {id:'13', kind:'hotel', time:'21:00', name:'숙소 복귀 · 일찍 자기', one:'Bd Poissonnière 따라 도보 15분, 또는 Metro 8/9 Strasbourg-Saint-Denis → Richelieu-Drouot 2정거장', lat:48.8713615, lng:2.3383027}),
-    P('Café de la Paix Paris', {id:'x1', kind:'food', time:'대안', name:'Café de la Paix', one:'이전 계획. 가르니에 맞은편 그랜드 카페. 매일 08:00–23:00', alt:true}),
-    P('Notre-Dame de Paris', {id:'x2', kind:'sight', time:'선택', name:'노트르담 (아침 선택)', one:'12/22 일정에서 빠졌어요. 아침에 들를 수 있어요 (무료, 내부 30~45분, 화·수 07:55 오픈 · 시간 예약 가능). Cuvée Noire 전에 가거나 Cuvée Noire 대신', alt:true}),
-    P("La Maison d'Isabelle", {id:'x3', kind:'dessert', time:'선택', name:"La Maison d'Isabelle (크루아상)", one:'선아 리스트. 노트르담과 함께 가면 좋아요. 화 06:00–20:00, 월요일 휴무 (구글맵)', alt:true}),
-    P('Les Antiquaires', {id:'x4', kind:'food', time:'선택', name:'Les Antiquaires (저녁 대안)', one:'선아 리스트. 샤넬 후 오르세 근처 Rue du Bac. 매일 08:00–02:00 (구글맵). 12/22에서 빠졌어요. 가려면 예약', alt:true}),
+    P('Citadines Opéra Paris', {id:'1', kind:'hotel', time:'10:50', name:'숙소 출발', one:'나가기 전에 가르니에 표 확인, 식당 두 곳 예약', lat:48.8713615, lng:2.3383027,
+      move:'Metro 8 Richelieu-Drouot → Saint-Sébastien–Froissart (환승 없음, 문앞까지 약 20분)'}),
+    P('Merci 111 Boulevard Beaumarchais', {ig:'merciparis', id:'2', kind:'shop', time:'11:15–11:55', name:'Merci 편집숍', one:'리빙·문구·에코백. 입구 빨간 피아트가 상징. 평일 10:30 오픈',
+      move:'몽토르게이까지 도보 약 22분, 피곤하면 Uber', wc:'지하 카페 화장실'}),
+    P("L'Escargot Montorgueil", {ig:'escargotmontorgueil', id:'3', kind:'food', time:'12:20–13:35', name:"L'Escargot Montorgueil (에스카르고 점심)", one:'1832년부터 한 달팽이 요리 전문점. 매일 12:00–22:00 (공식 사이트)',
+      move:'Stohrer까지 도보 1~2분', do:['부르고뉴 에스카르고(마늘 버터) 6개 또는 12개','예약 권장. 전화 01 42 36 83 51 또는 공식 사이트'], price:'에스카르고 6개 약 €23 (출처마다 달라요)', links:[A('공식 사이트 · 예약','https://www.escargotmontorgueil.com/en/')]}),
+    P('Stohrer', {id:'4', kind:'dessert', time:'13:40–13:55', name:'Stohrer (1730년 제과점)', one:'점심 식당 바로 근처. 파리에서 가장 오래된 파티스리. 바바 오 럼이 원조. 배부르면 테이크아웃',
+      move:'Metro 3 Sentier → Opéra (환승 없음, 문앞까지 약 15분)'}),
+    P('Palais Garnier', {id:'5', kind:'sight', time:'14:15–15:15', name:'오페라 가르니에', one:'<b>내부는 온라인 표 필수</b>. 자유 관람은 오늘 매진 확인(10:20 기준). 오늘 10:00–17:00. 표가 없으면 외관 사진만 찍고 다음으로. 표 시간이 다르면 5·6·7번 순서만 바꾸면 돼요',
+      move:'Zara Home까지 도보 약 6분', do:['대계단 → 그랑 푸아예 → 샤갈 천장(객석은 리허설로 닫힐 수 있음)','입구는 Rue Scribe와 Rue Auber 모퉁이'], price:'자유 관람 €25 (비EU 성인)', links:[A('자유 관람 표', LINKS.garnier), A('가이드 투어 표','https://billetterie-opera.manatour.fr/reservation/')]}),
+    P('ZARA HOME Madeleine', {ig:'zarahome', id:'6', kind:'shop', time:'15:25–15:55', name:'Zara Home (마들렌)', one:'2 Bd de la Madeleine. 월–토 10:00–20:00 (지도 사이트 기준)', move:'라파예트 식품관까지 도보 약 8분'}),
+    P('Galeries Lafayette Le Gourmet', {ig:'galerieslafayettelegourmet', id:'7', kind:'shop', time:'16:05–17:15', name:'라파예트 식품관 (Le Gourmet)', one:'본관 길 건너편 35 Bd Haussmann. 먹거리 기념품은 여기서. 월–토 09:30–21:30 (공식 사이트)',
+      move:'숙소까지 도보 약 12분', do:['초콜릿, 비스킷, 잼, 차, 소금, 머스터드','잼·머스터드·스프레드는 부치는 짐에','푸아그라·소시지 같은 육가공품은 미국 반입이 안 될 수 있어요','시간이 남으면 본관 돔 트리']}),
+    P('Citadines Opéra Paris', {id:'8', kind:'hotel', time:'17:30–18:20', name:'숙소에 짐 두고 쉬기', one:'쇼핑백 두고 내일 짐 미리 싸기', lat:48.8713615, lng:2.3383027, move:'도보 6~8분'}),
+    P('XiaoLongKan', {id:'9', kind:'food', time:'18:30–19:45', name:'XiaoLongKan (훠궈 저녁)', one:'8 Rue Saint-Marc. 구글 4.7 (리뷰 4,000+). 매일 12:00–14:30, 18:30–22:30',
+      move:'튈르리까지 도보 약 20분 또는 Uber', do:['예약 필수급 (구글맵 Find a table)','옷에 냄새가 배니 가디건 하나 가볍게'], price:'1인 €30–45'}),
+    P('Marché de Noël Tuileries Paris', {id:'10', kind:'sight', time:'20:10–21:30', name:'튈르리 크리스마스 마켓 (밤)', one:'매일 11:00–23:45. 입장 무료. 내일(24일)은 19:30에 닫으니 밤에 보는 건 오늘이 마지막이에요',
+      move:'Metro 8 Concorde → Richelieu-Drouot (환승 없음) 또는 도보 약 20분', do:['뱅쇼, 츄로스','관람차 야경','사람 많아요 → 가방 앞으로'], links:[A('파리시 안내', 'https://www.paris.fr/evenements/la-patinoire-et-le-marche-de-noel-du-jardin-des-tuileries-77078')]}),
+    P('Citadines Opéra Paris', {id:'11', kind:'hotel', time:'22:00', name:'숙소 복귀 · 일찍 자기', one:'내일 06:30 출발', lat:48.8713615, lng:2.3383027}),
+    P('Boulangerie Utopie', {id:'x1', kind:'dessert', time:'선택', name:'Boulangerie Utopie', one:'선아 리스트. Merci 전후로 들를 수 있는 빵집. 수 07:00–20:00', alt:true}),
+    P('Cuvée Noire Petits Carreaux', {ig:'cuveenoire', id:'x2', kind:'dessert', time:'선택', name:'Cuvée Noire', one:'선아 리스트. 점심 식당에서 북쪽으로 이어지는 거리의 커피집. 수 08:00–18:00', alt:true}),
+    P('Printemps Haussmann', {id:'x3', kind:'shop', time:'선택', name:'프랭탕 쇼윈도', one:'라파예트 바로 옆. 크리스마스 쇼윈도만 잠깐', alt:true}),
+    P('The Monocle Café & Shop Paris', {ig:'monoclecafe', id:'x4', kind:'shop', time:'선택', name:'Monocle Café &amp; Shop', one:'선아 리스트. 몽토르게이 근처. 매일 08:00–22:00', alt:true}),
   ],
-  todo:['샤넬 영업시간 10:00–19:00 (수요일, 구글맵) — 줄이 길면 밖에서만','가르니에 관람 13:45 전후 예약','XiaoLongKan 18:30 예약 (구글맵 Find a table)','택시 내일 06:30 예약 (G7 앱, 예약비 별도) 또는 Uber 예약','공항에서 택스리펀(PABLO) 할 영수증·여권 모아두기']
+  todo:['가르니에 가이드 투어 빈자리 확인 (자유 관람은 매진)',"L'Escargot Montorgueil 12:20 예약",'XiaoLongKan 18:30 예약 (구글맵 Find a table)','택시 내일 06:30 예약 (G7 앱 또는 Uber)','택스리펀(PABLO) 영수증·여권 모아두기']
 });
 
 // ======================= DAY 12/24 =======================
