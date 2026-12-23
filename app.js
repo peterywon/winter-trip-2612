@@ -16,7 +16,7 @@ const gPlace = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeU
 const gDir = (p, mode) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.q || (p.lat+','+p.lng)) + '&travelmode=' + (mode||'transit');
 const uber = p => 'https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=' + p.lat + '&dropoff[longitude]=' + p.lng + '&dropoff[nickname]=' + encodeURIComponent(p.name);
 function gDay(stops){
-  const s = stops.filter(x => !x.alt && x.lat);
+  const s = stops.filter(x => !x.alt && !x.nog && x.lat);  // nog: left out of the Google link (max 9 waypoints)
   if (s.length < 2) return null;
   const pt = x => x.lat + ',' + x.lng;
   const mid = s.slice(1, -1).slice(0, 9).map(pt).join('|');
